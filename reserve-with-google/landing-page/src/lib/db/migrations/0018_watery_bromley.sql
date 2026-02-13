@@ -1,0 +1,1 @@
+ALTER TABLE "merchants" RENAME COLUMN "address" TO "address_ko";

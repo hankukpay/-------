@@ -1,0 +1,1 @@
+ALTER TABLE "merchants" ADD COLUMN "palette_hospital_id" bigint DEFAULT 0 NOT NULL;

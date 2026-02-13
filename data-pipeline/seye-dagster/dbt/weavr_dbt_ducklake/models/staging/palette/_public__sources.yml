@@ -1,0 +1,30 @@
+version: 2
+
+sources:
+  - name: palette
+    database: palette
+    schema: public
+    tables:
+      - name: encounter
+      - name: encounter_to_do
+      - name: hospital_department
+      - name: hospital_info
+      - name: hospital_job_group
+      - name: hospital_member
+      - name: order_v2
+      - name: palette_user
+      - name: patient
+      - name: payment
+      - name: payment_item
+      - name: prepayment
+      - name: plan
+      - name: point
+      - name: price_detail_paper
+      - name: subsidy_item
+      - name: tag
+      - name: ticket_purchase
+      - name: ticket_refund
+      - name: ticket_use
+      - name: vaccination
+      - name: vaccination_order
+      - name: visit_purpose

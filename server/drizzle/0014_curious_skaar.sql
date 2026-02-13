@@ -1,0 +1,1 @@
+ALTER TYPE "sms_verification_status" ADD VALUE 'EXPIRED';

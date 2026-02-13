@@ -1,0 +1,32 @@
+{
+  "name": "facebook-leadgen-processor",
+  "version": "0.1.0",
+  "bin": {
+    "facebook-leadgen-processor": "bin/facebook-leadgen-processor.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "jest",
+    "cdk": "cdk"
+  },
+  "devDependencies": {
+    "@aws-sdk/client-sqs": "^3.810.0",
+    "@types/aws-lambda": "^8.10.149",
+    "@types/jest": "^29.5.14",
+    "@types/node": "22.7.9",
+    "aws-cdk": "2.1014.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "typescript": "~5.6.3"
+  },
+  "dependencies": {
+    "@aws-lambda-powertools/parameters": "^2.19.1",
+    "aws-cdk-lib": "2.194.0",
+    "constructs": "^10.0.0",
+    "mysql2": "^3.14.1",
+    "postgres": "^3.4.5"
+  },
+  "packageManager": "yarn@1.22.22+sha512.a6b2f7906b721bba3d67d4aff083df04dad64c399707841b7acf00f6b133b7ac24255f2652fa22ae3534329dc6180534e98d17432037ff6fd140556e2bb3137e"
+}

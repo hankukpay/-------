@@ -1,0 +1,27 @@
+version: 2
+
+sources:
+  - name: dlt_facebook_ads
+    description: "Facebook Ads data loaded via DLT"
+    schema: dlt_facebook_ads
+    tables:
+      - name: ads_accounts
+        meta:
+          dagster:
+            asset_key: ["dlt_facebook_ads_ads_accounts"]
+      - name: campaigns
+        meta:
+          dagster:
+            asset_key: ["dlt_facebook_ads_campaigns"]
+      - name: ad_sets
+        meta:
+          dagster:
+            asset_key: ["dlt_facebook_ads_ad_sets"]
+      - name: ads
+        meta:
+          dagster:
+            asset_key: ["dlt_facebook_ads_ads"]
+      - name: ads_insights
+        meta:
+          dagster:
+            asset_key: ["dlt_facebook_ads_ads_insights"]

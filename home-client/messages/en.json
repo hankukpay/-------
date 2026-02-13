@@ -1,0 +1,295 @@
+{
+  "AppointmentFormBlock": {
+    "allEventsApply": "The selected event applies to the entire period.",
+    "itemUnit": "item",
+    "availableProcedures": "Available Procedures",
+    "mandatoryAgreement": "Mandatory Agreement",
+    "timeSelectionRequired": "Please select a time.",
+    "partialEventsWarning": "⚠️ Only some of the selected events apply to the period.",
+    "viewDetails": "View Details",
+    "totalEstimatedPayment": "Total Estimated Payment",
+    "vatExcluded": "excl. vat",
+    "timeSelection": "Select Time",
+    "privacyConsentRequired": "[Required] Consent to Collect and Use Personal Information",
+    "someEventsApply": "Only some of the selected events apply to the period. Please check the list above.",
+    "browseProcedures": "Browse Other Procedures",
+    "requestDetails": "Request Details",
+    "complete": "Complete",
+    "bookAppointment": "Book Appointment",
+    "ageConfirmationRequired": "[Required] The person booking must be at least 14 years old.",
+    "noEventsApplyWarning": "⚠️ None of the selected events can be applied to the period.",
+    "selectedProcedure": "Selected Procedure",
+    "mandatoryAgreementConsentRequired": "Please agree to all mandatory items.",
+    "availableProceduresCount": "Number of Available Procedures",
+    "currencyUnit": "KRW",
+    "reservationFull": "The selected time slot is fully booked. Please choose another time.",
+    "eventNoticeRequired": "[Required] Event prices and implementation periods are subject to change at any time.",
+    "sleepAnesthesiaRequired": "[Required] The possibility of sedation anesthesia must be confirmed in advance.\nIf you desire sedation anesthesia on the same day or one day before, please make sure to contact the clinic.",
+    "excludedProceduresNotice": "Some procedures are excluded.",
+    "excludedProceduresDetail": "Some procedures are excluded because there are events that cannot be applied on this date. Please check the list below.",
+    "confirm": "Confirm",
+    "loadingCalendar": "Fetching available dates...",
+    "loadingTimeSlots": "Fetching available times...",
+    "timeSlotsUnavailable": "No times are available for the selected date."
+  },
+  "AppointmentEditForm": {
+    "editAppointment": "Edit Appointment",
+    "cancelAppointment": "Cancel Appointment",
+    "keepAppointment": "Keep Appointment",
+    "appointmentEdited": "You have edited the appointment.",
+    "appointmentCancelled": "You have cancelled the appointment.",
+    "confirmCancellation": "Do you want to cancel the appointment?",
+    "appointmentEditedFailed":"We failed to change your appointment.\nPlease contact us by phone or KakaoTalk."
+  },
+  "UpcomingAppointment": {
+    "cancelAppointment": "Cancel Appointment",
+    "keepAppointment": "Keep Appointment",
+    "appointmentCancelled": "You have cancelled the appointment.",
+    "confirmCancellation": "Do you want to cancel the appointment?",
+    "appointmentEditedFailed":"We failed to change your appointment.\nPlease contact us by phone or KakaoTalk.",
+    "rescheduleAppointment": "Reschedule",
+    "availableServices": "Available Services",
+    "totalEstimatedPayment": "Total Estimated Payment",
+    "vatExcluded": "excl. vat",
+    "itemUnit": "item",
+    "currencyUnit": "KRW"
+  },
+  "AppointeeInfoBlock": {
+    "appointmentInfo": "Appointment Information",
+    "userName": "Name",
+    "birthDate": "Date of Birth (YYYYMMDD)",
+    "requestDetails": "Request Details",
+    "emailPlaceholder": "Email Address (e.g., doctor@doctor.com)",
+    "invalidEmail": "Please enter a valid email address.",
+    "invalidBirthDate": "Please enter the date of birth in the format (YYYYMMDD)."
+  },
+  "CartItemListBlock": {
+    "addMoreProcedures": "Add More Procedures",
+    "selectAll": "Select All",
+    "selectItemsForReservation": "Select items for reservation.",
+    "cartTitle": "Cart",
+    "emptyCartMessage": "There are no procedures in your cart",
+    "browseProcedures": "Browse Procedures",
+    "reserve": "Reserve",
+    "consultationRequired": "Pricing After Consultation",
+    "deleteSelected": "Delete Selected",
+    "noEventPeriod": "It is not an event period.",
+    "addToCartPrompt": "Add desired procedures to your cart.",
+    "totalPrice": "Total Estimated Payment",
+    "vatExcluded": "excl. vat",
+    "procedureAdjustmentInfo": "Products and quantities may vary to best suit you.",
+    "currencyUnit": "KRW",
+    "selectedItemCount": "Number of Selected Procedures",
+    "paymentReminder": "Please proceed with payment when you visit.",
+    "itemUnit": "item"
+  },
+  "HomeAppointmentBlock": {
+    "addProcedure": "Add a Procedure",
+    "selectDateDescription": "Choose the date for the procedure",
+    "selectDate": "Select Date",
+    "easyBooking": "Book easily and quickly",
+    "addProcedureDescription": "Add your desired procedure",
+    "confirmBookingDescription": "Your appointment is immediately confirmed",
+    "confirmBooking": "Confirm Booking"
+  },
+  "HomeBestEvent": {
+    "bestEventTitle": "Best Event",
+    "bestEventDescription": "Check out popular procedure events.",
+    "viewDetails": "Details"
+  },
+  "HomeEventBlock": {
+    "eventTitle": "Event",
+    "eventDescription": "Check out the latest events"
+  },
+  "HomeLocationBlock": {
+    "clinicAddress": "10th Floor, Apro Square, Seocho-gu, Seoul",
+    "locationTitle": "Directions to Seye Clinic",
+    "locationDescription": "Located a 5-minute walk from Exit 7 of Sinnonhyeon Station and Exit 10 of Gangnam Station."
+  },
+  "HomeBanner": {
+    "clinicName": "Seye Clinic",
+    "viewDetails": "Details",
+    "bannerTitle": "All the beauty in the world,",
+    "bannerDescription": "What kind of beauty exists in your everyday life? There is a myriad of beauties in the world, each thinking differently about beauty, and the perspectives from which they are viewed also vary. That's why the essence of beauty cannot be defined in one way. Seye Clinic respects various kinds of beauty, encapsulating all the prettiness the world has to offer so everyone can have the beauty they desire.",
+    "eventLink": "Go to Events"
+  },
+  "NavTop": {
+    "home": "Home",
+    "procedureGuide": "Procedures",
+    "event": "Events",
+    "introduction": "About",
+    "brandStory": "Brand Story",
+    "staff": "Medical Staff",
+    "blog": "Blog",
+    "appointmentChange": "Reschedule"
+  },
+  "IdentityVerificationModule": {
+    "emailPlaceholder": "Email Address (e.g., doctor@doctor.com)",
+    "verificationCodeSent": "Verification code has been sent.",
+    "verificationCodeRequestFailed": "Failed to send verification code. Please try again later.",
+    "invalidEmail": "Please enter a valid email address.",
+    "identityVerification": "Identity Verification",
+    "invalidVerificationCode": "Please enter a valid verification code.",
+    "verificationCode": "Verification Code",
+    "userName": "Name",
+    "verificationCodeIncorrect": "The verification code is incorrect.",
+    "alreadyVerified": "Verification is already complete.",
+    "verificationCodeConfirmed": "Verification code has been confirmed.",
+    "phoneNumberPlaceholder": "Phone Number (exclude dashes)",
+    "invalidPhoneNumber": "Please enter a valid phone number.",
+    "confirm": "Confirm",
+    "verificationInfo": "Your reservation information will be sent to the email address after identity verification is completed.",
+    "verificationCodeAlreadySent": "Verification code has already been sent.",
+    "verificationCodeMismatch": "Verification code does not match.",
+    "verify": "Verify"
+  },
+  "EventPopup": {
+    "close": "Dismiss",
+    "hideFor3Days": "Hide for 3 days"
+  },
+  "HomeCategoryBlock": {
+    "viewDetails": "Details",
+    "viewAllCategories": "View All Categories",
+    "categoryDescription": "Listed in order of popularity.",
+    "categoryTitle": "Category"
+  },
+  "SearchedProductsBlock": {
+    "goBackButton": "Go Back",
+    "searchButton": "Search",
+    "noResultsMessage": "No results found",
+    "searchSuggestion": "Try searching by procedure category or name.",
+    "searchExample": "(e.g., Filler, Ultherapy)",
+    "searchResultsCount": "Search Results ({count})"
+  },
+  "CartToast": {
+    "goToCart": "Cart",
+    "addedProcedure": "Procedure added"
+  },
+  "NavBottom": {
+    "businessRegistrationNumber": "Business Registration Number",
+    "representativeName": "Eun Sol Lee",
+    "companyAddress": "10F, 55 Seocho-daero 77-gil, Seocho-gu, Seoul",
+    "privacyOfficer": "Privacy Officer",
+    "companyName": "Seye Clinic",
+    "representative": "Representative",
+    "email": "Email",
+    "parkingInfo": "Parking available (1h free with treatment)",
+    "afterCareNotice": "Post-treatment Precautions",
+    "phoneNumber": "Phone",
+    "phoneNumberValue": "+82-0507-1345-5928",
+    "operatingHours": "Opening Hours: Weekdays/Evening Clinic 10:30-21:00, Weekends 10:30-19:00 (Last admission: 1 hour before closing)"
+  },
+  "ProductsPage": {
+    "productCount": "Procedures ({count})",
+    "relatedPostCTA": "View more",
+    "metadataTitle": "{name} Price, Effects & Risks. Find the Safest, Most Effective Way here! | Seye Clinic"
+  },
+  "TextAmount": {
+    "currencyUnit": "KRW",
+    "consultationRequired": "Pricing After Consultation",
+    "consultationNotice": "Details After Consultation"
+  },
+  "AppointmentCompleted": {
+    "appointmentCompletedMessage01": "reservation has been",
+    "emailSentConfirmation02": "to the email address you provided.",
+    "goToHome": "Go to Home",
+    "emailSentConfirmation01": "reservation information has been sent",
+    "appointmentCompletedMessage02": "completed!"
+  },
+  "CartProductItem": {
+    "remove": "Delete",
+    "postVisitCostNotice": "Treatment cost details after consultation",
+    "paymentCompleted": "Payment Completed"
+  },
+  "HotDealBlock": {
+    "hotDealTitle": "Popular Procedures",
+    "hotDealDescription": "Check out procedures on offer",
+    "addProcedure": "Add Procedure",
+    "vatExcluded": "excl. vat"
+  },
+  "SearchProductInputBlock": {
+    "searchPlaceholder": "Search for a procedure"
+  },
+  "HomeSearchBlock": {
+    "searchPlaceholder": "Search for a procedure"
+  },
+  "Calendar": {
+    "calendarTitle": "Select Date",
+    "calendarPrompt": "Please select a date."
+  },
+  "SubCategory": {
+    "viewDetails": "Details"
+  },
+  "EventListBlock": {
+    "limitedTimeEvent": "Limited Time Event"
+  },
+  "IntroductionPage": {
+    "introduceMedicalTeam": "Introducing the Medical\nTeam at Seye Clinic",
+    "gatheredForBeauty": "Gathered at Seye Clinic for\nAll the Beauty in the World",
+    "meetAllBeauty": "Discover All Kinds of \nBeauty at Seye Clinic"
+  },
+  "loginModule": {
+    "phoneAuth": "Authenticate with phone number",
+    "verify": "Verify",
+    "confirm": "Confirm",
+    "verificationCode": "Verification Code",
+    "phoneNumberPlaceholder": "Phone number (without '-')",
+    "invalidPhoneNumber": "Please enter the correct phone number.",
+    "phoneInfoDescription": "You can check, change, and cancel your reservation information using the phone information you entered when booking.",
+    "checkReservation": "Check Reservation",
+    "verificationCodeSent": "Verification code has been sent.",
+    "verificationCodeRequestFailed": "Failed to send verification code. Please try again later.",
+    "alreadyVerified": "Verification is already completed.",
+    "verificationCodeConfirmed": "Verification code has been confirmed.",
+    "verificationCodeIncorrect": "The verification code is incorrect."
+  },
+  "UserInfoModule": {
+    "userName": "",
+    "logout": "Logout",
+    "logoutSuccess": "You have logged out.",
+    "confirmLogout": "Are you sure you want to log out?",
+    "cancel": "Cancel",
+    "upcomingReservationNotice": "You have//upcoming reservation."
+  },
+  "MyPage": {
+    "appointments": "Check Reservations"
+  },
+  "EditAppointmentPage": {
+    "rescheduleAppointment": "Reschedule Appointment"
+  },
+  "EmptyUpcomingAppointmentsBlock": {
+    "noUpcomingAppointments": "No reservations.",
+    "goToEvents": "View Events"
+  },
+  "BrandStoryPage": {
+    "story_0": "All the Beauty in the World,\nat Seye Clinic",
+    "desc_0": "Seye Clinic is dedicated to helping you\ndiscover and realize your unique beauty.\nExperience true beauty at Seye Clinic.",
+    "story_1": "The Moment Your Beauty\nBecomes Extraordinary",
+    "desc_1": "With trend-savvy professionals and the latest equipment,\nwe go above and beyond to make your beauty shine\nbrighter through proven treatments.",
+    "story_2": "Always Available for\nYour Convenience",
+    "desc_2": "Seye Clinic operates year-round, open until 9pm on weekdays.\nWith advance and same-day appointments, we ensure\nyou can experience beauty anytime, anywhere.",
+    "story_3": "The Place Where You\nBecome the Most Beautiful",
+    "desc_3": "From the very first encounter, embark\non a journey of beauty. Discover your radiance\nin the elegant spaces of Seye Clinic."
+  },
+  "FloatingButtonModule": {
+    "contactLabel": "Contact us"
+  },
+  "FloatingReservationButtons": {
+    "visitReservationLabel": "👟 Re-book",
+    "consultReservationLabel": "🧚🏻‍️ Book Consult",
+    "visitReservationTooltip": "Want to book an appointment for your prepaid treatment?",
+    "consultReservationTooltip": "Still considering a treatment? Book a consultation first!\nProceed easily by booking a consultation without selecting a product."
+  },
+  "PostsPage": {
+    "heroTitle": "Framing Every Beauty in the World\nSEYELOG — The Beauty Archive"
+  },
+  "RelatedPosts": {
+    "title": "Related posts"
+  },
+  "MediaContentBlock": {
+    "viewDetails": "View details",
+    "loginToView": "Log in to view",
+    "mediaAlt": "Media content image",
+    "openSignInMenu": "Open sign in menu"
+  }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "merchants" ADD COLUMN "schedule_id" bigint DEFAULT 0 NOT NULL;

@@ -1,0 +1,4 @@
+labs-test.pltt.cloud {
+    tls internal
+    reverse_proxy localhost:8501
+}

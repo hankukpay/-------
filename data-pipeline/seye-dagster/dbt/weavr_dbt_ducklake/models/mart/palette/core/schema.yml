@@ -1,0 +1,395 @@
+version: 2
+
+models:
+  - name: dim_palette__hospitals
+    description: "Hospital dimension. One row per hospital_id."
+    columns:
+      - name: hospital_id
+        description: "Primary key for hospital. Join key to other mart tables."
+        tests:
+          - not_null
+          - unique
+      - name: hospital_name
+        description: "Hospital display name."
+      - name: hospital_chief_name
+        description: "Hospital chief name for printed/legal documents."
+
+  - name: dim_palette__encounters
+    description: "Encounter dimension. One row per encounter_id (visit)."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the encounter. Join to dim_palette__hospitals."
+      - name: encounter_id
+        description: "Primary key for encounter."
+        tests:
+          - not_null
+          - unique
+      - name: patient_id
+        description: "Patient identifier for the encounter. Join to dim_palette__patients."
+        tests:
+          - not_null
+      - name: claim_type
+        description: "Insurance/claim type for the encounter. Values: CAR_INSURANCE, NHIS_INSURANCE, NONE."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['CAR_INSURANCE', 'NHIS_INSURANCE', 'NONE']
+      - name: treatment_at
+        description: "Timestamp of medical treatment or visit."
+      - name: is_first_visit
+        description: "True when this is the patient's first visit."
+      - name: doctor_member_id
+        description: "Hospital member (doctor) who attended. Join to dim_palette__hospital_members."
+      - name: doctor_name
+        description: "Doctor name resolved from dim_palette__hospital_members."
+      - name: purpose_of_visit_id
+        description: "Visit purpose identifier. Join to dim_palette__visit_purposes."
+      - name: purpose_of_visit_detail
+        description: "Free-text visit purpose detail list from source."
+      - name: age_at_visit
+        description: "Age at treatment time (interval between treatment_at and birth date); null when birth date is after treatment_at."
+      - name: tag_fulls_by_top_level
+        description: "List of structs grouped by top_level (tag_parts[1]) with tag_fulls array for the encounter."
+      - name: tag_fulls_by_top_level_map
+        description: "Map of top_level -> tag_fulls[] for the encounter."
+      - name: deleted_at
+        description: "Soft delete timestamp from source."
+      - name: last_modified_at
+        description: "Latest source update timestamp used for incremental loads."
+
+  - name: dim_palette__patients
+    description: "Patient dimension. One row per patient_id."
+    columns:
+      - name: hospital_id
+        description: "Hospital where the patient is registered."
+      - name: patient_id
+        description: "Primary key for patient."
+        tests:
+          - not_null
+          - unique
+      - name: patient_name
+        description: "Patient full name."
+      - name: patient_reg_no
+        description: "Patient registration number from source."
+      - name: patient_birth_date
+        description: "Patient birth date."
+      - name: patient_tel_no
+        description: "Primary telephone number from source."
+      - name: patient_address
+        description: "Address from source."
+      - name: patient_address_detail
+        description: "Address detail from source."
+      - name: introducer_patient_id
+        description: "Introducer patient identifier (cast from patient.introducerPatientId when numeric)."
+      - name: introducer_patient_name
+        description: "Introducer patient name resolved by introducer_patient_id."
+      - name: patient_gender
+        description: "Patient gender code from source. Values: MALE, FEMALE, or null."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['MALE', 'FEMALE']
+      - name: tag_fulls_by_top_level
+        description: "List of structs grouped by top_level (tag_parts[1]) with tag_fulls array for the patient."
+      - name: tag_fulls_by_top_level_map
+        description: "Map of top_level -> tag_fulls[] for the patient."
+      - name: last_modified_at
+        description: "Incremental watermark (max of patient and introducer patient updates)."
+      - name: deleted_at
+        description: "Soft delete timestamp from source."
+
+  - name: dim_palette__plans
+    description: "Appointment plans linked to encounters. One row per plan_id."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the plan."
+      - name: plan_id
+        description: "Primary key for appointment plan."
+        tests:
+          - not_null
+          - unique
+      - name: encounter_id
+        description: "Encounter associated with the plan. Join to dim_palette__encounters."
+      - name: appointment_at
+        description: "Scheduled appointment start timestamp."
+      - name: last_modified_at
+        description: "Latest source update timestamp used for incremental loads."
+      - name: deleted_at
+        description: "Soft delete timestamp from source."
+
+  - name: dim_palette__hospital_members
+    description: "Hospital member dimension. One row per hospital_member_id."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the member."
+      - name: hospital_member_id
+        description: "Primary key for hospital member; used as doctor_member_id in encounters."
+      - name: member_name
+        description: "Member name from palette user profile."
+      - name: department_id
+        description: "Department identifier assigned to the member (nullable)."
+      - name: department_name
+        description: "Department name for the member (nullable)."
+      - name: job_group_id
+        description: "Job group identifier assigned to the member (nullable)."
+      - name: job_group_name
+        description: "Job group name for the member (nullable)."
+
+  - name: dim_palette__visit_purposes
+    description: "Visit purpose lookup. One row per visit_purpose_id."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the visit purpose."
+      - name: visit_purpose_id
+        description: "Primary key for visit purpose; join to dim_palette__encounters."
+      - name: visit_purpose_name
+        description: "Human-readable visit purpose."
+
+  - name: fct_palette__payments
+    description: "Payment fact. One row per payment_id with financial measures by encounter and patient."
+    columns:
+      - name: payment_id
+        description: "Primary key for payment."
+        tests:
+          - not_null
+          - unique
+      - name: hospital_id
+        description: "Hospital for the payment."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_palette__hospitals')
+                field: hospital_id
+      - name: patient_id
+        description: "Patient for the payment. Join to dim_palette__patients."
+        tests:
+          - dbt_utils.relationships_where:
+              arguments:
+                to: ref('dim_palette__patients')
+                field: patient_id
+                from_condition: "deleted_at is null"
+                to_condition: "deleted_at is null"
+      - name: encounter_id
+        description: "Encounter for the payment. Join to dim_palette__encounters."
+        tests:
+          - dbt_utils.relationships_where:
+              arguments:
+                to: ref('dim_palette__encounters')
+                field: encounter_id
+                from_condition: "deleted_at is null"
+                to_condition: "deleted_at is null"
+      - name: total_charge
+        description: "Total charge amount after discounts plus related vaccination/ticket/points adjustments."
+      - name: insurer_charge
+        description: "Amount billed to insurer (insurance claim plus vaccination charge)."
+      - name: subsidy_charge
+        description: "Total subsidy amount applied to the payment."
+      - name: patient_charge
+        description: "Amount owed by patient before payments, point deductions, discounts, and prepayment deductions."
+      - name: patient_charge_after_point_deduction
+        description: "Amount owed by patient after point deductions but before payments, discounts, and prepayment deductions."
+      - name: patient_payment_amount
+        description: "Amount paid by patient (cash or credit)."
+      - name: patient_payment_cash_amount
+        description: "Amount paid by patient in cash."
+      - name: patient_payment_credit_amount
+        description: "Amount paid by patient by credit card."
+      - name: patient_discount_amount
+        description: "Discount amount applied to the patient's charge."
+      - name: patient_prepayment_deduction
+        description: "Amount deducted from prepayments."
+      - name: point_charge_payment_amount
+        description: "Net monetary amount for point charge/refund in the encounter (CHARGE price - REFUND price)."
+      - name: point_charged_amount
+        description: "Net point amount charged/refunded in the encounter (CHARGE point - REFUND point)."
+      - name: point_used_amount
+        description: "Points used for the encounter (sum of point.usage_type='USE'; positive amount)."
+      - name: patient_balance
+        description: "Remaining balance after payments, point deductions, discounts, and prepayment deductions."
+      - name: prepayment_usage_status
+        description: "Prepayment usage status for the encounter. Values: full, partial, unused."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['full', 'partial', 'unused']
+      - name: point_usage_status
+        description: "Point usage status for the encounter. Values: full, partial, unused."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['full', 'partial', 'unused']
+      - name: net_revenue
+        description: "Net revenue after discounts and prepayment deductions."
+      - name: collected_amount
+        description: "Total collected from insurer, subsidies, and patient payments."
+      - name: last_modified_at
+        description: "Latest source update timestamp used for incremental loads."
+      - name: deleted_at
+        description: "Soft delete timestamp from source."
+
+  - name: fct_palette__ticket_purchases
+    description: "Ticket purchase fact. One row per ticket_purchase_id with purchase, usage, and refund summary fields."
+    columns:
+      - name: ticket_purchase_id
+        description: "Primary key for ticket purchase."
+        tests:
+          - not_null
+          - unique
+      - name: hospital_id
+        description: "Hospital for the purchase."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_palette__hospitals')
+                field: hospital_id
+      - name: patient_id
+        description: "Patient for the purchase."
+      - name: encounter_id
+        description: "Encounter where the ticket was purchased."
+      - name: ticket_id
+        description: "Ticket identifier from source."
+      - name: ticket_code
+        description: "Ticket code."
+      - name: ticket_name
+        description: "Ticket name."
+      - name: ticket_purchase_count
+        description: "Purchased total count (number of uses)."
+      - name: price
+        description: "Original ticket purchase price."
+      - name: discount_price
+        description: "Discounted ticket purchase price (after coupon)."
+      - name: coupon_applied_id
+        description: "Coupon applied identifier (null when not discounted by coupon)."
+      - name: expired_at
+        description: "Ticket expiration timestamp."
+      - name: ticket_refund_id
+        description: "Latest ticket refund id reference from purchase record (nullable)."
+      - name: used_count
+        description: "Number of non-deleted ticket_use rows for the purchase."
+      - name: remaining_count
+        description: "Remaining count (= ticket_purchase_count - used_count)."
+      - name: refund_amount
+        description: "Total refund amount for the purchase (sum of non-deleted refunds)."
+      - name: refunded_at
+        description: "Latest refunded_at timestamp across refunds for the purchase."
+      - name: last_modified_at
+        description: "Latest source update timestamp used for incremental loads."
+      - name: deleted_at
+        description: "Soft delete timestamp from source."
+
+  - name: fct_palette__ticket_uses
+    description: "Ticket use fact. One row per ticket_use_id with usage round and purchase count."
+    columns:
+      - name: ticket_use_id
+        description: "Primary key for ticket use."
+        tests:
+          - not_null
+          - unique
+      - name: hospital_id
+        description: "Hospital for the ticket use."
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_palette__hospitals')
+                field: hospital_id
+      - name: ticket_purchase_id
+        description: "Ticket purchase identifier for the usage event."
+      - name: encounter_id
+        description: "Encounter identifier where the ticket was used."
+      - name: medical_treatment_at
+        description: "Usage timestamp from ticket_use.medicalTreatmentAt."
+      - name: option_ids
+        description: "Option ids array from ticket_use.optionIds."
+      - name: ticket_use_round
+        description: "Usage round (row_number) within the purchase, excluding deleted ticket uses."
+      - name: ticket_purchase_count
+        description: "Purchased total count (number of uses) from stg_palette__ticket_purchases."
+      - name: last_modified_at
+        description: "Incremental watermark reflecting purchase/partition changes."
+      - name: deleted_at
+        description: "Soft delete timestamp from source."
+
+  - name: dim_palette__orders
+    description: "Order dimension (order_v2) enriched with order-level charges from price_detail_paper. One row per order_id."
+    columns:
+      - name: order_id
+        description: "Primary key for order."
+        tests:
+          - not_null
+          - unique
+      - name: hospital_id
+        description: "Hospital for the order."
+      - name: encounter_id
+        description: "Encounter identifier linked to the order."
+      - name: patient_id
+        description: "Patient identifier linked to the order."
+      - name: code
+        description: "Order code from source."
+      - name: name
+        description: "Order name from source."
+      - name: is_taxable
+        description: "Whether the order is taxable."
+      - name: is_in_hospital
+        description: "Whether the order was performed in hospital (source: order_v2.isInHospital)."
+      - name: ticket_use_id
+        description: "Ticket use identifier applied to the order."
+      - name: coupon_applied_id
+        description: "Coupon application identifier applied to the order."
+      - name: package_option_id
+        description: "Package option identifier applied to the order."
+      - name: total_charge
+        description: "Total charge for the order from price_detail_paper (nullable when missing)."
+      - name: original_total_charge
+        description: "Original total charge for the order from price_detail_paper (nullable when missing)."
+      - name: created_at
+        description: "Order creation timestamp."
+      - name: updated_at
+        description: "Order update timestamp."
+      - name: deleted_at
+        description: "Order soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark (max of order_v2 and price_detail_paper source scans)."
+
+  - name: dim_palette__encounter_to_dos
+    description: "Encounter to-do dimension. One row per encounter_to_do_id."
+    columns:
+      - name: encounter_to_do_id
+        description: "Primary key for encounter to-do."
+        tests:
+          - not_null
+          - unique
+      - name: hospital_id
+        description: "Hospital for the to-do."
+      - name: patient_id
+        description: "Patient identifier for the to-do."
+      - name: encounter_id
+        description: "Encounter identifier for the to-do."
+      - name: memo
+        description: "Free-text memo for the to-do."
+      - name: order_id
+        description: "Related order identifier (nullable)."
+      - name: start_at
+        description: "Start timestamp for the to-do window."
+      - name: end_at
+        description: "End timestamp for the to-do window."
+      - name: created_at
+        description: "Encounter to-do creation timestamp."
+      - name: updated_at
+        description: "Encounter to-do update timestamp."
+      - name: deleted_at
+        description: "Encounter to-do soft delete timestamp."
+      - name: member_ids
+        description: "Array of member identifiers assigned to the to-do (nullable)."
+      - name: member_job_groups
+        description: "List of structs (group_name, member_names) grouped by job_group_name for assigned members."
+      - name: member_names_by_job_group
+        description: "Map of job_group_name -> member_names[] for assigned members."
+      - name: member_departments
+        description: "List of structs (group_name, member_names) grouped by department_name for assigned members."
+      - name: member_names_by_department
+        description: "Map of department_name -> member_names[] for assigned members."
+      - name: last_modified_at
+        description: "Incremental watermark from the encounter to-do record."

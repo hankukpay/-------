@@ -1,0 +1,576 @@
+version: 2
+
+models:
+  - name: stg_palette__encounters
+    description: "Staged encounter records from palette.encounter."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the encounter."
+      - name: encounter_id
+        description: "Primary key for encounter in source."
+      - name: patient_id
+        description: "Patient identifier for the encounter."
+      - name: claim_type
+        description: "Insurance/claim type for the encounter. Values: CAR_INSURANCE, NHIS_INSURANCE, NONE."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['CAR_INSURANCE', 'NHIS_INSURANCE', 'NONE']
+      - name: treatment_at
+        description: "Timestamp of medical treatment or visit."
+      - name: is_first_visit
+        description: "True when this is the patient's first visit."
+      - name: doctor_member_id
+        description: "Doctor (hospital member) identifier."
+      - name: purpose_of_visit_id
+        description: "Visit purpose identifier."
+      - name: purpose_of_visit_detail
+        description: "Free-text visit purpose detail list from source."
+      - name: tag_ids
+        description: "Array of tag identifiers applied to the encounter."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__patients
+    description: "Staged patient records from palette.patient."
+    columns:
+      - name: hospital_id
+        description: "Hospital where the patient is registered."
+      - name: patient_id
+        description: "Primary key for patient in source."
+      - name: patient_name
+        description: "Patient full name."
+      - name: patient_reg_no
+        description: "Patient registration number."
+      - name: patient_birth_date
+        description: "Patient birth date."
+      - name: patient_tel_no
+        description: "Primary telephone number from source."
+      - name: patient_address
+        description: "Address from source."
+      - name: patient_address_detail
+        description: "Address detail from source."
+      - name: introducer_patient_id
+        description: "Introducer patient identifier (cast from patient.introducerPatientId when numeric)."
+      - name: patient_gender
+        description: "Patient gender code from source. Values: MALE, FEMALE, or null."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['MALE', 'FEMALE']
+      - name: tag_ids
+        description: "Array of tag identifiers applied to the patient."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__plans
+    description: "Staged appointment plan records from palette.plan."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the plan."
+      - name: plan_id
+        description: "Primary key for plan in source."
+      - name: encounter_id
+        description: "Encounter identifier linked to the plan."
+      - name: appointment_at
+        description: "Scheduled appointment start timestamp."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__tags
+    description: "Staged tag records from palette.tag."
+    columns:
+      - name: hospital_id
+        description: "Hospital that owns the tag."
+      - name: tag_id
+        description: "Primary key for tag in source."
+      - name: type
+        description: "Tag type or category from source."
+      - name: tag_full
+        description: "Full tag name path, delimited by '/'."
+      - name: tag_parts
+        description: "Array of tag name parts split from tag_full."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__payments
+    description: "Staged payment records from palette.payment."
+    columns:
+      - name: payment_id
+        description: "Primary key for payment in source."
+      - name: hospital_id
+        description: "Hospital for the payment."
+      - name: patient_id
+        description: "Patient for the payment."
+      - name: encounter_id
+        description: "Encounter for the payment."
+      - name: charge_after_discount
+        description: "Charge after discounts across copay fields."
+      - name: insurance_claim
+        description: "Total insurance claim amount."
+      - name: patient_copay
+        description: "Total patient copay amount."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__payment_items
+    description: "Staged payment item records from palette.payment_item."
+    columns:
+      - name: payment_item_id
+        description: "Primary key for payment item in source."
+      - name: hospital_id
+        description: "Hospital for the payment item."
+      - name: payment_id
+        description: "Payment identifier for the item."
+      - name: type
+        description: "Payment item type (cash, credit, discount, prepayment)."
+      - name: amount
+        description: "Item amount."
+      - name: origin_id
+        description: "Origin payment item identifier, if derived."
+      - name: refunded_at
+        description: "Refund timestamp for the item."
+      - name: refunded_item_id
+        description: "Referenced payment item when refunded."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__prepayments
+    description: "Staged prepayment ledger records from palette.prepayment."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the prepayment ledger row."
+      - name: prepayment_id
+        description: "Primary key for prepayment in source."
+      - name: patient_id
+        description: "Patient identifier for the prepayment ledger row."
+      - name: encounter_id
+        description: "Encounter identifier for the row (PAYMENT/REFUND only; null for DEPOSIT/WITHDRAW)."
+      - name: amount
+        description: "Absolute amount for the ledger row (always positive)."
+      - name: payment_type
+        description: "Prepayment ledger type. Values: WITHDRAW, REFUND, DEPOSIT, PAYMENT."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['WITHDRAW', 'REFUND', 'DEPOSIT', 'PAYMENT']
+      - name: paid_at
+        description: "Payment timestamp from source (DEPOSIT/WITHDRAW only)."
+      - name: origin_id
+        description: "Origin prepayment identifier, when derived/overridden (current-valid rows have origin_id null)."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__subsidy_items
+    description: "Staged subsidy item records from palette.subsidy_item."
+    columns:
+      - name: subsidy_item_id
+        description: "Primary key for subsidy item in source."
+      - name: hospital_id
+        description: "Hospital for the subsidy item."
+      - name: payment_id
+        description: "Payment identifier for the subsidy item."
+      - name: amount
+        description: "Subsidy amount."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__ticket_purchases
+    description: "Staged ticket purchase records from palette.ticket_purchase."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the ticket purchase."
+      - name: ticket_purchase_id
+        description: "Primary key for ticket purchase in source."
+      - name: patient_id
+        description: "Patient identifier linked to the purchase."
+      - name: encounter_id
+        description: "Encounter identifier linked to the purchase."
+      - name: ticket_id
+        description: "Ticket identifier linked to the purchase."
+      - name: ticket_code
+        description: "Ticket code snapshot at purchase time."
+      - name: ticket_name
+        description: "Ticket name snapshot at purchase time."
+      - name: count
+        description: "Purchased ticket count."
+      - name: price
+        description: "Total price before discount."
+      - name: is_taxable
+        description: "Whether the ticket purchase is taxable."
+      - name: expired_at
+        description: "Ticket expiration timestamp."
+      - name: coupon_applied_id
+        description: "Coupon application identifier applied to the ticket purchase."
+      - name: ticket_refund_id
+        description: "Ticket refund identifier linked to this purchase when refunded."
+      - name: discount_price
+        description: "Total price after discount."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__ticket_refunds
+    description: "Staged ticket refund records from palette.ticket_refund."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the ticket refund."
+      - name: ticket_refund_id
+        description: "Primary key for ticket refund in source."
+      - name: encounter_id
+        description: "Encounter identifier linked to the refund."
+      - name: patient_id
+        description: "Patient identifier linked to the refund."
+      - name: ticket_purchase_id
+        description: "Ticket purchase identifier linked to the refund."
+      - name: refund_amount
+        description: "Refund amount."
+      - name: refunded_at
+        description: "Refund completion timestamp."
+      - name: is_taxable
+        description: "Whether the ticket refund is taxable."
+      - name: ticket_code
+        description: "Ticket code snapshot at refund time."
+      - name: ticket_name
+        description: "Ticket name snapshot at refund time."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__ticket_uses
+    description: "Staged ticket usage records from palette.ticket_use."
+    columns:
+      - name: ticket_use_id
+        description: "Primary key for ticket use in source."
+      - name: hospital_id
+        description: "Hospital for the ticket use."
+      - name: ticket_purchase_id
+        description: "Ticket purchase identifier linked to the use."
+      - name: encounter_id
+        description: "Encounter identifier linked to the use."
+      - name: medical_treatment_at
+        description: "Medical treatment timestamp for the ticket use."
+      - name: option_ids
+        description: "Ticket option identifiers used (source: ticket_use.optionIds)."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__vaccination_orders
+    description: "Staged vaccination order records from palette.vaccination_order."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the vaccination order."
+      - name: vaccination_order_id
+        description: "Primary key for vaccination order in source."
+      - name: encounter_id
+        description: "Encounter identifier linked to the order."
+      - name: vaccination_id
+        description: "Vaccination identifier linked to the order."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__vaccinations
+    description: "Staged vaccination records from palette.vaccination."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the vaccination."
+      - name: vaccination_id
+        description: "Primary key for vaccination in source."
+      - name: vaccination_charge
+        description: "Vaccination charge amount."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__points
+    description: "Staged point records from palette.point."
+    columns:
+      - name: point_id
+        description: "Primary key for point record in source."
+      - name: hospital_id
+        description: "Hospital for the point record."
+      - name: encounter_id
+        description: "Encounter identifier linked to the point record."
+      - name: price
+        description: "Price amount for the point transaction."
+      - name: point
+        description: "Point amount for the transaction."
+      - name: usage_type
+        description: "Usage type (charge, refund, use)."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__hospitals
+    description: "Staged hospital records from palette.hospital_info (latest per hospital)."
+    columns:
+      - name: hospital_id
+        description: "Primary key for hospital in source."
+      - name: hospital_name
+        description: "Hospital display name."
+      - name: hospital_chief_name
+        description: "Hospital chief name from palette.hospital_info.hospitalChiefName."
+
+  - name: stg_palette__hospital_departments
+    description: "Staged hospital department records from palette.hospital_department."
+    columns:
+      - name: hospital_id
+        description: "Hospital that owns the department."
+      - name: department_id
+        description: "Primary key for department in source."
+      - name: department_name
+        description: "Department name (unique within a hospital)."
+      - name: is_immutable
+        description: "True when the department is immutable in Palette."
+
+  - name: stg_palette__hospital_job_groups
+    description: "Staged hospital job group records from palette.hospital_job_group."
+    columns:
+      - name: hospital_id
+        description: "Hospital that owns the job group."
+      - name: job_group_id
+        description: "Primary key for job group in source."
+      - name: job_group_name
+        description: "Job group name (unique within a hospital)."
+      - name: is_immutable
+        description: "True when the job group is immutable in Palette."
+
+  - name: stg_palette__hospital_members
+    description: "Staged hospital member records from palette.hospital_member."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the member."
+      - name: hospital_member_id
+        description: "Primary key for hospital member in source."
+      - name: palette_user_id
+        description: "Palette user identifier linked to the member."
+      - name: department_id
+        description: "Hospital department identifier assigned to the member (nullable)."
+      - name: job_group_id
+        description: "Hospital job group identifier assigned to the member (nullable)."
+
+  - name: stg_palette__palette_users
+    description: "Staged palette user records from palette.palette_user."
+    columns:
+      - name: palette_user_id
+        description: "Primary key for palette user in source."
+      - name: palette_user_name
+        description: "Palette user display name."
+
+  - name: stg_palette__visit_purposes
+    description: "Staged visit purpose records from palette.visit_purpose."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the visit purpose."
+      - name: visit_purpose_id
+        description: "Primary key for visit purpose in source."
+      - name: visit_purpose_name
+        description: "Visit purpose name."
+
+  - name: stg_palette__encounter_to_dos
+    description: "Staged encounter to-do records from palette.encounter_to_do."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the to-do."
+      - name: encounter_to_do_id
+        description: "Primary key for encounter to-do in source."
+      - name: patient_id
+        description: "Patient identifier linked to the to-do."
+        tests:
+          - not_null
+      - name: encounter_id
+        description: "Encounter identifier linked to the to-do."
+        tests:
+          - not_null
+      - name: memo
+        description: "Free-text memo for the to-do."
+      - name: order_id
+        description: "Order identifier linked to the to-do."
+      - name: start_at
+        description: "Start timestamp for the to-do window."
+      - name: end_at
+        description: "End timestamp for the to-do window."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: member_ids
+        description: "Array of member identifiers assigned to the to-do."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__orders
+    description: "Staged order records from palette.order_v2."
+    columns:
+      - name: hospital_id
+        description: "Hospital for the order."
+        tests:
+          - not_null
+      - name: order_id
+        description: "Primary key for order in source."
+        tests:
+          - not_null
+      - name: encounter_id
+        description: "Encounter identifier linked to the order."
+        tests:
+          - not_null
+      - name: patient_id
+        description: "Patient identifier linked to the order."
+        tests:
+          - not_null
+      - name: code
+        description: "Order code from source."
+      - name: name
+        description: "Order name from source."
+      - name: is_taxable
+        description: "Whether the order is taxable."
+      - name: is_in_hospital
+        description: "Whether the order was performed in hospital (source: order_v2.isInHospital)."
+      - name: ticket_use_id
+        description: "Ticket use identifier applied to the order."
+      - name: coupon_applied_id
+        description: "Coupon application identifier applied to the order."
+      - name: package_option_id
+        description: "Package option identifier applied to the order."
+      - name: created_at
+        description: "Source creation timestamp."
+      - name: updated_at
+        description: "Source update timestamp."
+      - name: deleted_at
+        description: "Source soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."
+
+  - name: stg_palette__price_detail_papers
+    description: "Staged order price detail rows flattened from palette.price_detail_paper JSON arrays. One row per hospital_id/order_id_system/order_id."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - hospital_id
+              - order_id_system
+              - order_id
+    columns:
+      - name: order_price_detail_sk
+        description: "Surrogate key for the order price detail row (hash of hospital_id, order_id_system, and order_id)."
+      - name: price_detail_paper_id
+        description: "price_detail_paper record identifier that owns the order arrays."
+      - name: hospital_id
+        description: "Hospital for the order price detail."
+        tests:
+          - not_null
+      - name: encounter_id
+        description: "Encounter identifier for the order price detail."
+      - name: order_id
+        description: "Order identifier extracted from the JSON array element (meaning depends on order_id_system)."
+        tests:
+          - not_null
+      - name: order_id_system
+        description: "Order id namespace derived from order_bucket. Values: order_v2, paper_orders, vaccination_orders, ticket_purchases."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['order_v2', 'paper_orders', 'vaccination_orders', 'ticket_purchases']
+      - name: item_id
+        description: "Item identifier extracted from the price detail payload."
+      - name: code
+        description: "Order code extracted from the JSON array element."
+      - name: name_ko
+        description: "Order name (Korean) extracted from the price detail payload."
+      - name: is_taxable
+        description: "Whether the order is taxable, from the price detail payload."
+      - name: order_bucket
+        description: "Bucket (source JSON column) the order came from."
+      - name: total_charge
+        description: "Total charge for the order from the price detail payload."
+      - name: original_total_charge
+        description: "Original total charge for the order from the price detail payload."
+      - name: price_detail_paper_created_at
+        description: "Creation timestamp of the owning price_detail_paper record."
+      - name: price_detail_paper_updated_at
+        description: "Update timestamp of the owning price_detail_paper record."
+      - name: price_detail_paper_deleted_at
+        description: "Soft delete timestamp of the owning price_detail_paper record."
+      - name: last_modified_at
+        description: "Incremental watermark from source scan."

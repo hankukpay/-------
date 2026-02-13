@@ -1,0 +1,17 @@
+[Unit]
+Description=Dagster Daemon
+After=network.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/home/ubuntu/seye/data-pipeline/seye-dagster
+EnvironmentFile=/home/ubuntu/seye/data-pipeline/seye-dagster/.env
+Environment="DAGSTER_HOME=/home/ubuntu/.dagster"
+Environment="PATH=/home/ubuntu/seye/data-pipeline/seye-dagster/.venv/bin:/usr/bin:/bin:$PATH"
+ExecStart=/home/ubuntu/seye/data-pipeline/seye-dagster/.venv/bin/dagster-daemon run
+Restart=on-failure
+RestartSec=5s
+
+[Install]
+WantedBy=multi-user.target

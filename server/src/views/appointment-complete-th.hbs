@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>ยืนยันการจอง</title>
+  <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #ffffff; /* พื้นหลังเริ่มต้นสีขาว */
+      color: #000000; /* สีข้อความเริ่มต้น */
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #ffffff !important; /* ให้พื้นหลังเป็นสีขาวในโหมดมืด */
+        color: #000000 !important; /* ให้สีข้อความเป็นสีดำ */
+      }
+    }
+    li::marker {
+      color: #FF5C00;
+    }
+    strong{
+      font-weight: normal;
+      color: #FF5C00;
+    }
+  </style>
+</head>
+<body style="background-color: #FFFFFF !important; color-scheme: light; forced-color-adjust: none;">
+<table border-collapse="0" border-spacing="0" background-color="#FFFFFF"
+       style="border:none; width:100%;">
+  <tr>
+    <td align="center">
+      <table border-collapse="0" border-spacing="0"
+             style="padding:24px; background-color:#FFFFFF; border:none; width:600px;">
+        <tr>
+          <td style="padding:0;">
+            <table border-collapse="0" border-spacing="0" style="border:none; width:100%;">
+              <tr>
+                <td style="padding: 0;">
+                  <a href="https://seyeclinic.com">
+                    <img
+                      src="https://assets.seyeclinic.com/email-banner.png"
+                      alt="img" style="width:100%; padding:0" />
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:35px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="padding:0;">
+                  <a href="https://seyeclinic.com">
+                    <img
+                      src="https://assets.seyeclinic.com/seye_logo.png"
+                      alt="img" style="width:89px; padding:0" />
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; font-size:24px; line-height:30px; color:#000000; padding:0;">
+                  นี่คือข้อมูลการจองของ Seye Clinic
+                </td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="border-top:1px solid #000000; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="padding:0;">
+                  <table border-collapse="0" border-spacing="0" style="border:none">
+                    <tr style="padding:0;">
+                      <td style="background-color:#000000;  padding:4px 10px;">
+                        <span
+                          style="color:#FFFFFF; font-weight:500; font-size:14px; line-height:22px;">ข้อมูลผู้สมัคร</span>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; padding:0; color:#888888; font-weight:500;">
+                  ชื่อ
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{name}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500; padding:0;">
+                  เบอร์โทรศัพท์
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{mobile}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500; padding:0;">
+                  อีเมล
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{email}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="padding:0;">
+                  <table border-collapse="0" border-spacing="0" style="border:none">
+                    <tr>
+                      <td style="background-color:#000000; padding:4px 10px;">
+                        <span
+                          style="color:#FFFFFF; font-weight:500; font-size:14px; line-height:22px;">รายละเอียดการจอง</span>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500; padding:0;">
+                  วันที่
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{date}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500; padding:0;">
+                  เวลา
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{time}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px;padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500;padding:0;">
+                  การรักษา
+                </td>
+              </tr>
+              {{#each items}}
+                <tr>
+                  <td style="height:4px; padding:0;"></td>
+                </tr>
+                <tr>
+                  <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                    {{title}}
+                  </td>
+                </tr>
+              {{/each}}
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="border-top:1px solid #000000; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="padding:0;">
+                  <ul
+                    style="margin:0; padding-left:20px; font-weight:500; font-size:14px; line-height:22px; color:#666666; ">
+                    <li>หากคุณต้องการ<strong>เปลี่ยนแปลง</strong>หรือ<strong>ยกเลิก</strong>การจอง กรุณาติดต่อ Seye Clinic ผ่านทาง LINE, WhatsApp หรืออีเมล</li>
+                    <li>หากมีข้อสงสัยหรือจำเป็นต้องปรึกษาเกี่ยวกับการจอง กรุณาติดต่อศูนย์บริการลูกค้าของเรา</li>
+                    <li>อีเมลฉบับนี้เป็นอีเมลสำหรับส่งออกเท่านั้นและถูกส่งตามมาตรา 20-2
+                      ของพระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล โดยไม่คำนึงถึงการยินยอมในการรับ
+                    </li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="background:#F7F7F7; padding:24px;">
+                  <table border-collapse="0" border-spacing="0" style="border:none; width:100%;">
+                    <tr>
+                      <td style="padding:0">
+                        <a href="https://seyeclinic.com">
+                          <img
+                            src="https://assets.seyeclinic.com/seye_logo.png"
+                            alt="img" style="width:89px; padding:0" />
+                        </a>
+                      </td>
+                      <td style="width:16px; padding:0;"></td>
+                      <td vertical-align="top"
+                          style="font-weight:500; font-size:12px; line-height:18px; color:#888888; padding: 0;">
+                        <div>บริษัท Seye Clinic จำกัด | ชั้น 10, Apro Square, 55 Seocho-daero 77-gil, Seocho-gu, โซล,
+                          เกาหลีใต้
+                        </div>
+                        <div>เลขทะเบียนธุรกิจ 470-03-03420 | โทรศัพท์ 1600-41111 | อีเมล info@seyeclinic.com</div>
+                        <div>CEO: อึนซอล ลี | ผู้รับผิดชอบข้อมูลส่วนบุคคล: อึนซอล ลี</div>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

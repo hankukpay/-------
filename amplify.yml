@@ -1,0 +1,38 @@
+version: 1
+applications:
+  - appRoot: kpn
+    frontend:
+      phases:
+        preBuild:
+          commands:
+            - corepack enable
+            - pnpm config set store-dir ~/.pnpm-store --global
+            - pnpm install --frozen-lockfile --prefer-offline
+            # Create .env from Amplify environment variables
+            # Set these in Amplify Console > Hosting > Environment variables
+            - |
+              cat <<EOF > .env
+              MOCK_MODE=${MOCK_MODE:-true}
+              SITE_URL=${SITE_URL:-https://example.com}
+              GOOGLE_SHEETS_SPREADSHEET_ID=${GOOGLE_SHEETS_SPREADSHEET_ID:-}
+              GOOGLE_SERVICE_ACCOUNT_EMAIL=${GOOGLE_SERVICE_ACCOUNT_EMAIL:-}
+              GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY=${GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY:-}
+              SHEETS_DEBUG=${SHEETS_DEBUG:-false}
+              SHEETS_CACHE_TTL_SECONDS=${SHEETS_CACHE_TTL_SECONDS:-60}
+              SHEETS_FETCH_TIMEOUT_MS=${SHEETS_FETCH_TIMEOUT_MS:-3000}
+              SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL:-}
+              PUBLIC_DATA_API_KEY=${PUBLIC_DATA_API_KEY:-}
+              EOF
+        build:
+          commands:
+            - NEXT_TELEMETRY_DISABLED=1 pnpm exec next build --webpack
+      artifacts:
+        baseDirectory: .next
+        files:
+          - '**/*'
+      cache:
+        paths:
+          - .next/cache/**/*
+          - ~/.pnpm-store/**/*
+          - ~/.cache/node/corepack/**/*
+          - ~/.cache/corepack/**/*

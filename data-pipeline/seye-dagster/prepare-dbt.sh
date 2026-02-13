@@ -1,0 +1,1 @@
+dagster-dbt project prepare-and-package --file seye_dagster/resources/dbt_resource.py

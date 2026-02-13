@@ -1,0 +1,136 @@
+📋 Streamlit Hospital Dashboard Technical Specification
+1. Project Overview
+Role: Senior Python Developer specializing in Streamlit, Security (JWT/Auth), and GraphQL. Objective: Build a secure, multi-page Streamlit application for hospital data visualization. The app must handle authentication via cookies, fetch data via GraphQL, and enforce strict Role-Based Access Control (RBAC).
+
+2. Tech Stack & Libraries
+Framework: streamlit
+
+Cookie Handling: browser refresh call via `st.components.v2.component` (bidi component; uses refresh_token cookie + `Set-Cookie` rotation).
+
+API Client: requests or gql (python-graphql-client).
+
+Data Processing: pandas.
+
+State Management: Native st.session_state (Server-side in-memory).
+
+3. Directory Structure
+Adhere to this modular architecture to ensure maintainability:
+
+Plaintext
+
+/app
+├── main.py                  # Entry point: App setup, Auth check, Sidebar, Routing
+├── config.py                # Configuration: API URLs, Constants
+├── auth_manager.py          # Logic: Access-token validation + browser refresh bridge (bidi component)
+├── api_service.py           # Logic: GraphQL queries, Data fetching wrapper
+├── utils.py                 # Helpers: UI components, Error handling, Formatting
+	└── pages/
+	    ├── 91_Hospital_Permissions.py # Admin: Hospital list & permissions (Super admin only)
+4. Functional Specifications
+A. Authentication Flow (auth_manager.py)
+Session Check: On app start (main.py), check if st.session_state['access_token'] is valid.
+
+Cookie Retrieval:
+
+If no session token, the app triggers a browser-side refresh request (so refresh-token rotation via `Set-Cookie` works).
+
+Token Refresh:
+
+Endpoint: GET /api/v1/auth/refresh (uses `refresh_token` cookie; called from the browser)
+
+Success:
+
+Pass `accessToken` back to Streamlit and store it in `st.session_state['access_token']`.
+
+Fetch user context immediately (see Section B).
+
+Failure: Redirect to login URL or stop execution with st.warning("Please log in.").
+
+Logout:
+
+This dashboard does not provide a dedicated logout flow. Log out from Doctor Palette to end the session.
+
+B. Data Layer: GraphQL (api_service.py)
+Headers: All outgoing requests must include Authorization: Bearer <access_token>.
+
+User Context Query: Execute this query upon successful auth to populate the session:
+
+GraphQL
+
+query Auth {
+  auth {
+    me {
+      account {
+        id
+        email
+        user {
+          id
+          name
+        }
+        activeMembership {
+          hospital {
+            hospitalId
+            name
+            businessRegNo
+          }
+          newPermissionV2 {
+            statistics {
+              insightRead
+            }
+          }
+        }
+      }
+    }
+  }
+}
+Session Storage:
+
+st.session_state['hospitals']: List of accessible hospital objects.
+
+st.session_state['current_hospital']: ID of the currently selected hospital.
+
+st.session_state['user_permissions']: List of permissions for the current hospital.
+
+ C. UI & Access Control (main.py & Pages)
+ Hospital Selector (Sidebar):
+
+Dropdown populated by st.session_state['hospitals'].
+
+Action: On change, update current_hospital and refresh user_permissions based on the selected hospital, then trigger st.rerun().
+
+ Page Guard Logic (e.g., 02_Work_Items_Customer_Export.py):
+
+Implement a permission check at the very top of the page file.
+
+Python
+
+ # Example Guard
+ required_perm = 'insightRead'
+ if required_perm not in st.session_state.get('user_permissions', []):
+     st.error(f"Access Denied: You do not have '{required_perm}' permission for this hospital.")
+     st.stop() # Halts script execution
+
+ Page Visibility (Per-hospital settings):
+ - Page visibility is enforced at page-load time (server-side guard), not by hiding menu items.
+ - Disabled pages may still appear in the navigation, but will show a blocking message upon entry.
+5. Security Guardrails (Critical)
+Client vs. Server State
+Safety: st.session_state is stored in the server's memory (Python process), not in the user's browser. Therefore, users cannot manipulate permissions via browser DevTools.
+
+Input Validation: Sanitize any inputs from st.text_input or URL parameters before using them in logic, to prevent indirect state pollution.
+
+Zero Trust (Backend Verification)
+The Golden Rule: The Streamlit app is just a UI client.
+
+Constraint: Do not rely solely on Streamlit's if permission: checks for security.
+
+Requirement: The GraphQL API Backend must independently verify the JWT token's validity and permissions for every query and mutation request. If a user bypasses the UI and calls the API directly with a token, the backend must reject unauthorized actions.
+
+6. Implementation Instructions for LLM
+Start by creating config.py and auth_manager.py to handle the token logic.
+
+Create api_service.py with a generic GraphQL client wrapper.
+
+Build main.py to wire up the authentication and sidebar logic.
+
+Finally, implement the pages (see app/pages/) with the RBAC guard logic.

@@ -1,0 +1,30 @@
+selectors:
+  - name: palette_core_marts
+    description: "Palette core marts (dims + atomic facts/bridges)."
+    definition:
+      intersection:
+        - method: tag
+          value: mart
+        - method: tag
+          value: palette
+        - method: tag
+          value: core
+
+  - name: palette_reporting_marts
+    description: "Palette reporting marts (aggregates/OBT for downstream consumers)."
+    definition:
+      union:
+        - intersection:
+            - method: tag
+              value: mart
+            - method: tag
+              value: palette
+            - method: tag
+              value: presentation
+        - intersection:
+            - method: tag
+              value: mart
+            - method: tag
+              value: palette
+            - method: tag
+              value: derived

@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: fdw_crmmarketing_prod__crmmarketing
+    tables:
+      - name: __drizzle_migrations
+      - name: ad
+      - name: ad_campaign
+      - name: ad_contract
+      - name: ad_insight
+      - name: ad_product
+      - name: ad_set
+      - name: customer
+      - name: users

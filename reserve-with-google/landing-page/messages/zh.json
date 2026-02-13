@@ -1,0 +1,242 @@
+{
+  "metadata": {
+    "title": "Medipass | Google 预订",
+    "description": "通过 Google 轻松预订您的约会。"
+  },
+  "home": {
+    "badge": "Google 预约",
+    "title": "通过 Google 预约韩国医院",
+    "description": "选一家韩国医院，借助 Google 确认就诊",
+    "list_title": "可通过 Google 预约的韩国医院",
+    "list_description": "目前有 {count} 家韩国医院支持 Google 预约。",
+    "cta": "前往预约页面",
+    "location": "位置",
+    "homepage": "官网",
+    "empty": "暂时没有可展示的医院，稍后会更新。",
+    "meta_title": "通过 Google 预约韩国医院",
+    "meta_description": "选一家韩国医院，借助 Google 确认就诊"
+  },
+  "contact_messenger": {
+    "title": "通过聊天工具联系医院",
+    "description": "选择下方的一种工具发送预约信息。消息将自动复制。",
+    "message_header": "预约咨询",
+    "field_name": "姓名",
+    "field_date": "日期",
+    "field_time": "时间",
+    "field_service": "项目",
+    "field_requests": "要求",
+    "field_email": "邮箱",
+    "field_phone": "电话",
+    "copied": "消息已复制，请在聊天中粘贴。",
+    "copy_failed_hint": "无法复制时，可点击下方“查看消息”手动复制。",
+    "show_message": "查看消息",
+    "hide_message": "隐藏消息",
+    "copy": "复制",
+    "hint_copied": "粘贴并发送消息后，点击完成。",
+    "none": "不使用聊天工具继续",
+    "done": "完成"
+  },
+  "metadata_b": {
+    "title": "Medipass | Medipass 预订",
+    "description": "通过 medipass 轻松预订您的约会。"
+  },
+  "operating_hours": "营业时间",
+  "days": {
+    "monday": "星期一",
+    "tuesday": "星期二",
+    "wednesday": "星期三",
+    "thursday": "星期四",
+    "friday": "星期五",
+    "saturday": "星期六",
+    "sunday": "星期日"
+  },
+  "agreements": {
+    "title": "必要同意",
+    "error_message": "请同意所有必要项目。",
+    "privacy_consent": "[必需] 同意收集和使用个人信息",
+    "view_details": "查看详情",
+    "age_consent": "[必需] 预订者已满14周岁。",
+    "foreign_messenger_consent": "【必需】外籍访客需在下一步向医院发送聊天消息，方可确认预约。"
+  },
+  "booking_calendar": {
+    "date_selection": "选择日期",
+    "date_selection_error": "请选择一个日期。"
+  },
+  "confirm_booking": {
+    "complete": "完成",
+    "next": "下一步",
+    "processing": "处理中..."
+  },
+  "input_booking_info": {
+    "title": "预订信息",
+    "country_code_label": "国家区号",
+    "name_label": "姓名",
+    "name_placeholder": "姓名（与护照一致）",
+    "birth_date_label": "出生年月日",
+    "birth_date_placeholder": "出生年月日(YYYYMMDD)",
+    "birth_date_year_label": "选择年份",
+    "birth_date_month_label": "选择月份",
+    "phone_label": "手机号码",
+    "phone_placeholder": "手机号码(无连字符)",
+    "email_label": "电子邮件",
+    "email_placeholder": "电子邮件地址 (例如: customer@example.com)",
+    "requests_label": "要求事项",
+    "requests_placeholder": "要求事项"
+  },
+  "time_selector": {
+    "time_selection": "选择时间",
+    "loading": "加载中...",
+    "no_available_time": "没有可用的时间。",
+    "select_date_first": "请先选择日期。"
+  },
+  "verify_email": {
+    "title": "本人验证",
+    "email_placeholder": "电子邮件地址 (例如: customer@example.com)",
+    "resend_cooldown": "重新发送: {cooldown}s",
+    "send": "发送",
+    "resend": "重新发送",
+    "verification_code_label": "验证码",
+    "verification_code_placeholder": "验证码",
+    "verify_cooldown": "验证: {minutes}m {seconds}s",
+    "verify": "确认",
+    "verified": "已验证",
+    "instruction": "验证码将发送到您输入的电子邮件地址。请输入有效的电子邮件地址。"
+  },
+  "verify_phone": {
+    "title": "电话验证",
+    "phone_placeholder": "手机号码(无连字符)",
+    "resend_cooldown": "重新发送: {cooldown}s",
+    "send": "发送",
+    "resend": "重新发送",
+    "verification_code_label": "验证码",
+    "verification_code_placeholder": "验证码",
+    "verify_cooldown": "验证: {minutes}m {seconds}s",
+    "verify": "确认",
+    "verified": "已验证",
+    "instruction": "验证码将发送到您输入的电话号码。请输入有效的电话号码。"
+  },
+  "site_footer": {
+    "connect_the_health": "Connect the Health",
+    "company_name": "Weavrcare Co., Ltd.",
+    "ceo_names": "CEO : Wookyun Kho, Eunsol Lee",
+    "business_registration_number": "营业执照号码：336-87-00652"
+  },
+  "booking_section": {
+    "verification_required": "请完成验证。",
+    "appointment_failed": "预约失败。",
+    "fill_all_required_fields": "请填写所有必填字段。"
+  },
+  "booking_complete": {
+    "title": "已提交预订请求",
+    "description": "医院确认后预订将被确定。预订信息已发送至您输入的电子邮件地址，请查收。"
+  },
+  
+  "verify_auth_code": {
+    "error_code_not_found": "未找到代码。",
+    "error_invalid_code": "无效的代码。",
+    "error_failed_to_verify": "验证码验证失败"
+  },
+  "make_appointment": {
+    "error_invalid_phone": "无效的电话号码",
+    "error_time_not_available": "该时间不可预约",
+    "error_failed_to_make_appointment": "预约失败",
+    "error_failed_to_send_confirmation_email": "发送确认邮件失败",
+    "confirmation_email": {
+      "subject": "预约指南",
+      "title": "预约指南",
+      "merchant_info_section": "医院信息",
+      "merchant_name_label": "医院名称",
+      "phone_number_label": "电话号码",
+      "email_label": "电子邮件",
+      "homepage_label": "主页",
+      "booking_details_section": "预约内容",
+      "date_label": "日期",
+      "time_label": "时间",
+      "booker_info_section": "申请人信息",
+      "name_label": "姓名",
+      "note_s1": "预约变更",
+      "note_s2": "或",
+      "note_s3": "取消",
+      "note_s4": "请直接联系医院。",
+      "note_s5": "如对预约有任何疑问或需要咨询，请联系客服中心。",
+      "note_s6": "本邮件为仅供发送的邮件，根据个人信息保护法第20条之2，无论是否同意接收，均已发送。",
+      "company_name": "Weavrcare Co., Ltd."
+    }
+  },
+  "product_selector": {
+    "title": "选择产品",
+    "not_selected": "未选择"
+  },
+  "auth_code_email": {
+    "email_subject": "验证码",
+    "error_resend_wait": "请在 {seconds} 秒后重试。",
+    "error_failed_to_send": "发送验证码失败",
+    "email_company_name": "주식회사 위버케어",
+    "title": "验证码指南",
+    "heading": "请检查您的电子邮件以获取验证码。",
+    "instruction": "请正确输入以下验证码。",
+    "auth_code_label": "验证码",
+    "validity_notice_prefix": "此验证码有效期为",
+    "validity_notice_unit": "分钟",
+    "validity_notice_suffix": "。",
+    "request_new": "如果时间已过，请重新请求验证码。",
+    "ignore_if_not_requested": "※ 如果您未请求此验证邮件，可以安全地忽略它。",
+    "footer": "medipass | Connect the Health | Weavrcare Co., Ltd."
+  },
+  "booking_request_email": {
+    "title": "已收到预订请求",
+    "heading": "的预订请求已收到。",
+    "subheading": "医院将在确认后再次通知您预订是否成功。",
+    "booking_info_title": "🕒 您请求的预订信息",
+    "merchant_name_label": "医院:",
+    "date_label": "日期:",
+    "time_label": "时间:",
+    "booker_name_label": "姓名:",
+    "booker_email_label": "电子邮件:",
+    "booker_contact_label": "联系方式:",
+    "selected_product_label": "选择的服务:",
+    "request_message_label": "请求事项:",
+    "view_location_button": "查看医院位置",
+    "quick_contact_title": "💬 快速联系",
+    "kakaotalk": "KakaoTalk",
+    "line": "LINE",
+    "wechat": "微信",
+    "whatsapp": "WhatsApp",
+    "message_from_merchant_title": "🏥 来自医院的消息",
+    "message_from_merchant_content": "感谢您的预订请求。可用性可能因医院情况而异，请务必查看确认邮件。",
+    "merchant_info_title": "医院信息与咨询",
+    "phone_label": "电话:",
+    "email_label": "电子邮件:",
+    "homepage_label": "主页:",
+    "footer": "medipass | Connect the Health | Weavrcare Co., Ltd."
+  },
+  "booking_confirmed_email": {
+    "title": "预订已确认",
+    "heading": "的预订已确认。",
+    "subheading": "请在下方查看预订详情。",
+    "booking_details_title": "📅 预订详情",
+    "merchant_name_label": "医院:",
+    "date_label": "日期:",
+    "time_label": "时间:",
+    "booker_name_label": "姓名:",
+    "booker_email_label": "电子邮件:",
+    "booker_contact_label": "联系方式:",
+    "selected_product_label": "选择的服务:",
+    "request_message_label": "请求事项:",
+    "add_to_calendar_button": "添加到日历",
+    "view_location_button": "查看医院位置",
+    "quick_contact_title": "💬 快速联系",
+    "message_from_merchant_content": "您的预约已确认。如需更改或取消，请直接联系医院。来院前请再次确认预约时间和地点。",
+    "kakaotalk": "KakaoTalk",
+    "line": "LINE",
+    "wechat": "微信",
+    "whatsapp": "WhatsApp",
+    "message_from_merchant_title": "🏥 来自医院的消息",
+    "merchant_info_title": "医院信息与咨询",
+    "phone_label": "电话:",
+    "email_label": "电子邮件:",
+    "homepage_label": "主页:",
+    "cancellation_policy": "※ 如需更改或取消，请直接联系医院。",
+    "footer": "medipass | Connect the Health | Weavrcare Co., Ltd."
+  }
+}

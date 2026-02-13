@@ -1,0 +1,15 @@
+export const PALETTE_API_ENDPOINT = process.env.PALETTE_API_ENDPOINT ?? '';
+export const DATABASE_URL = process.env.DATABASE_URL ?? '';
+export const AWS_REGION = process.env.AWS_REGION ?? '';
+export const SENDER_EMAIL_ADDRESS = process.env.SENDER_EMAIL_ADDRESS ?? '';
+export const GOOGLE_PARTNER_ID = process.env.GOOGLE_PARTNER_ID ?? '';
+export const GOOGLE_CONVERSION_TRACKING_ENDPOINT = process.env.GOOGLE_CONVERSION_TRACKING_ENDPOINT ?? '';
+export const TOAST_SMS_SEND_NO = process.env.TOAST_SMS_SEND_NO ?? '';
+export const TOAST_SMS_BASE_URL = process.env.TOAST_SMS_BASE_URL ?? '';
+export const TOAST_SMS_APP_KEY = process.env.TOAST_SMS_APP_KEY ?? '';
+export const TOAST_SMS_SECRET_KEY = process.env.TOAST_SMS_SECRET_KEY ?? '';
+export const GOOGLE_TAG_MANAGER_ID = process.env.GOOGLE_TAG_MANAGER_ID ?? '';
+export const SLACK_WEBHOOK_URL_GOOGLE = process.env.SLACK_WEBHOOK_URL_GOOGLE ?? '';
+export const SLACK_WEBHOOK_URL_SEYE = process.env.SLACK_WEBHOOK_URL_SEYE ?? '';
+export const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET ?? 'this-is-webhook-secret';
+export const META_FACEBOOK_PIXEL_ID = process.env.META_FACEBOOK_PIXEL_ID ?? '';

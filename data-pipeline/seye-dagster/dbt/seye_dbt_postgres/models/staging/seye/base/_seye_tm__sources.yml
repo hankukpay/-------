@@ -1,0 +1,8 @@
+version: 2
+
+sources:
+  - name: fdw_seye_public_db__seye_tm
+    tables:
+      - name: db_bookingstat
+      - name: db_master
+      - name: db_worksheet

@@ -1,0 +1,1 @@
+DROP INDEX "merchants_palette_hospital_id_idx";

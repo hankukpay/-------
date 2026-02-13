@@ -1,0 +1,1 @@
+ALTER TABLE "product_translate" ALTER COLUMN "name" SET DATA TYPE varchar(512);

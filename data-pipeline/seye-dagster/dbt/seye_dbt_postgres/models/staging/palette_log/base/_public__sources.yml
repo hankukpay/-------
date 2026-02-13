@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: fdw_palette_log_prod__public
+    tables:
+      - name: audit_log
+      - name: diagnosis_v2
+      - name: order_v2
+      - name: pg_stat_statements
+      - name: pg_stat_statements_info

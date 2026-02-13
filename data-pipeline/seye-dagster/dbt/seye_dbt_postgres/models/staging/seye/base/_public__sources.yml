@@ -1,0 +1,26 @@
+version: 2
+
+sources:
+  - name: fdw_seye_prod__public
+    tables:
+      - name: appointment
+      - name: doctor_profile
+      - name: event
+      - name: event_product
+      - name: event_translate
+      - name: event_view
+      - name: main_category
+      - name: main_category_sub_category
+      - name: main_category_translate
+      - name: main_category_view
+      - name: product
+      - name: product_calculated_price
+      - name: product_translate
+      - name: product_view
+      - name: sms_verification
+      - name: sub_category
+      - name: sub_category_product
+      - name: sub_category_translate
+      - name: sub_category_view
+      - name: token
+      - name: user

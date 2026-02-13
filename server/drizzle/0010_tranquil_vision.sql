@@ -1,0 +1,1 @@
+ALTER TABLE "product_calculated_price" ADD COLUMN "sale_price" numeric DEFAULT '0' NOT NULL;

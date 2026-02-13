@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>
+    {{#if (eq status "create")}}
+      预约确认
+    {{else if (eq status "update")}}
+      预约变更确认
+    {{else if (eq status "cancel")}}
+      预约取消确认
+    {{/if}}
+  </title>
+  <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #ffffff; /* 默认背景白色 */
+      color: #000000; /* 默认文本颜色 */
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #ffffff !important; /* 在深色模式下仍保持白色背景 */
+        color: #000000 !important; /* 保持文本为黑色 */
+      }
+    }
+    li::marker {
+      color: #FF5C00;
+    }
+    strong{
+      font-weight: normal;
+      color: #FF5C00;
+    }
+  </style>
+</head>
+<body style="background-color: #FFFFFF !important; color-scheme: light; forced-color-adjust: none;">
+<table border-collapse="0" border-spacing="0" background-color="#FFFFFF"
+       style="border:none; width:100%;">
+  <tr>
+    <td align="center">
+      <table border-collapse="0" border-spacing="0"
+             style="padding:24px; background-color:#FFFFFF; border:none; width:600px;">
+        <tr>
+          <td style="padding:0;">
+            <table border-collapse="0" border-spacing="0" style="border:none; width:100%;">
+              <tr>
+                <td style="padding: 0;">
+                  <a href="https://seyeclinic.com">
+                    <img
+                      src="https://assets.seyeclinic.com/email-banner.png"
+                      alt="img" style="width:100%; padding:0" />
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:35px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="padding:0;">
+                  <a href="https://seyeclinic.com">
+                    <img
+                      src="https://assets.seyeclinic.com/seye_logo.png"
+                      alt="img" style="width:89px; padding:0" />
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; font-size:24px; line-height:30px; color:#000000; padding:0;">
+                  {{#if (eq status "create")}}
+                    这是您在世颜诊所的预约信息。
+                  {{else if (eq status "update")}}
+                    您在世颜诊所的预约已变更。
+                  {{else if (eq status "cancel")}}
+                    您在世颜诊所的预约已取消。
+                  {{/if}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="border-top:1px solid #000000; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="padding:0;">
+                  <table border-collapse="0" border-spacing="0" style="border:none">
+                    <tr style="padding:0;">
+                      <td style="background-color:#000000;  padding:4px 10px;">
+                        <span
+                          style="color:#FFFFFF; font-weight:500; font-size:14px; line-height:22px;">申请者信息</span>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; padding:0; color:#888888; font-weight:500;">
+                  姓名
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{name}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500; padding:0;">
+                  电话号码
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{mobile}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500; padding:0;">
+                  电子邮件
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{email}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="padding:0;">
+                  <table border-collapse="0" border-spacing="0" style="border:none">
+                    <tr>
+                      <td style="background-color:#000000; padding:4px 10px;">
+                        <span style="color:#FFFFFF; font-weight:500; font-size:14px; line-height:22px;">
+                          {{#if (eq status "create")}}
+                            预约内容
+                          {{else if (eq status "update")}}
+                            变更后的预约内容
+                          {{else if (eq status "cancel")}}
+                            已取消的预约内容
+                          {{/if}}
+                        </span>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500; padding:0;">
+                  日期
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{date}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500; padding:0;">
+                  时间
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{time}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px;padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500;padding:0;">
+                  治疗项目
+                </td>
+              </tr>
+              {{#each items}}
+                <tr>
+                  <td style="height:4px; padding:0;"></td>
+                </tr>
+                <tr>
+                  <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                    {{title}}
+                  </td>
+                </tr>
+              {{/each}}
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="border-top:1px solid #000000; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="padding:0;">
+                  <ul
+                    style="margin:0; padding-left:20px; font-weight:500; font-size:14px; line-height:22px; color:#666666; ">
+                    {{#unless (eq status "cancel")}}
+                      <li>如果您希望<strong>更改</strong>或<strong>取消</strong>预约，请通过世颜医院的官方网站进行操作。</li>
+                    {{/unless}}
+                    <li>如果您对预约有任何疑问或需要咨询，请联系我们的客户服务中心。</li>
+                    <li>根据《个人信息保护法》第20条之2，本邮件为仅供发送的邮件，与收件人同意无关。</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="background:#F7F7F7; padding:24px;">
+                  <table border-collapse="0" border-spacing="0" style="border:none; width:100%;">
+                    <tr>
+                      <td style="padding:0">
+                        <a href="https://seyeclinic.com">
+                          <img
+                            src="https://assets.seyeclinic.com/seye_logo.png"
+                            alt="img" style="width:89px; padding:0" />
+                        </a>
+                      </td>
+                      <td style="width:16px; padding:0;"></td>
+                      <td vertical-align="top"
+                          style="font-weight:500; font-size:12px; line-height:18px; color:#888888; padding: 0;">
+                        <div>世颜医院(Seye Clinic Co., Ltd.) | 韩国首尔特别市瑞草区瑞草大路77街55号Apro Square 10层
+                        </div>
+                        <div>营业执照号 470-03-03420 | 电话 1600-41111 | 电子邮件 info@seyeclinic.com</div>
+                        <div>代表：李恩率 | 个人信息管理责任人：李恩率</div>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

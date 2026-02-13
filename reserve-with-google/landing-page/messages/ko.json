@@ -1,0 +1,242 @@
+{
+  "metadata": {
+    "title": "Medipass | Google 예약",
+    "description": "Google을 통해 간편하게 예약하세요."
+  },
+  "home": {
+    "badge": "Google 예약",
+    "title": "구글로 예약 가능한 병원을 찾아보세요",
+    "description": "원하는 병원을 선택하고 구글로 바로 예약을 확정하세요",
+    "list_title": "구글로 예약 가능한 병원",
+    "list_description": "현재 구글 예약을 지원하는 병원은 {count}곳이에요.",
+    "cta": "예약 페이지 이동",
+    "location": "위치",
+    "homepage": "홈페이지",
+    "empty": "준비 중인 병원이 없습니다. 곧 추가될 예정입니다.",
+    "meta_title": "구글로 예약 가능한 병원을 찾아보세요",
+    "meta_description": "원하는 병원을 선택하고 구글로 바로 예약을 확정하세요"
+  },
+  "contact_messenger": {
+    "title": "병원에 메신저로 연락하기",
+    "description": "아래 메신저 중 하나를 선택해 예약 정보를 전송해 주세요. 메시지는 자동으로 복사돼요.",
+    "message_header": "예약 문의",
+    "field_name": "이름",
+    "field_date": "날짜",
+    "field_time": "시간",
+    "field_service": "서비스",
+    "field_requests": "요청사항",
+    "field_email": "이메일",
+    "field_phone": "전화",
+    "copied": "메시지를 복사했어요. 대화창에 붙여넣기 해주세요.",
+    "hint_copied": "메신저에서 붙여넣기·전송을 마쳤다면 완료를 눌러주세요.",
+    "copy_failed_hint": "복사가 어려우면 아래 ‘메시지 보기’에서 직접 복사해 주세요.",
+    "show_message": "메시지 보기",
+    "hide_message": "메시지 숨기기",
+    "copy": "복사",
+    "none": "없음으로 진행",
+    "done": "완료"
+  },
+  "metadata_b": {
+    "title": "Medipass | Medipass 예약",
+    "description": "medipass로 간편하게 예약하세요."
+  },
+  "operating_hours": "운영시간",
+  "days": {
+    "monday": "월요일",
+    "tuesday": "화요일",
+    "wednesday": "수요일",
+    "thursday": "목요일",
+    "friday": "금요일",
+    "saturday": "토요일",
+    "sunday": "일요일"
+  },
+  "agreements": {
+    "title": "필수동의",
+    "error_message": "필수 사항에 모두 동의해 주세요.",
+    "privacy_consent": "[필수] 개인정보 수집 이용 동의",
+    "view_details": "상세보기",
+    "age_consent": "[필수] 예약자가 만 14세 이상이에요.",
+    "foreign_messenger_consent": "[필수] 외국인 예약자는 다음 단계에서 병원에 채팅 메시지를 보내야 예약이 확정돼요."
+  },
+  "booking_calendar": {
+    "date_selection": "날짜선택",
+    "date_selection_error": "날짜를 선택해 주세요."
+  },
+  "confirm_booking": {
+    "complete": "완료",
+    "next": "다음",
+    "processing": "처리중..."
+  },
+  "input_booking_info": {
+    "title": "예약정보",
+    "country_code_label": "국가 코드",
+    "name_label": "이름",
+    "name_placeholder": "이름",
+    "birth_date_label": "생년월일",
+    "birth_date_placeholder": "생년월일(YYYYMMDD)",
+    "birth_date_year_label": "연도 선택",
+    "birth_date_month_label": "월 선택",
+    "phone_label": "휴대폰번호",
+    "phone_placeholder": "휴대폰번호(-제외)",
+    "email_label": "이메일",
+    "email_placeholder": "이메일 주소 (예: customer@example.com)",
+    "requests_label": "요청사항",
+    "requests_placeholder": "요청사항"
+  },
+  "time_selector": {
+    "time_selection": "시간선택",
+    "loading": "불러오는 중...",
+    "no_available_time": "선택 가능한 시간이 없습니다.",
+    "select_date_first": "날짜를 먼저 선택해주세요."
+  },
+  "verify_email": {
+    "title": "본인인증",
+    "email_placeholder": "이메일 주소 (예: customer@example.com)",
+    "resend_cooldown": "재전송: {cooldown}s",
+    "send": "인증",
+    "resend": "재전송",
+    "verification_code_label": "인증코드",
+    "verification_code_placeholder": "인증코드",
+    "verify_cooldown": "인증 : {minutes}m {seconds}s",
+    "verify": "확인",
+    "verified": "완료",
+    "instruction": "입력한 이메일 주소로 인증코드가 전송돼요. 유효한 이메일주소를 입력해주세요."
+  },
+  "verify_phone": {
+    "title": "휴대폰 인증",
+    "phone_placeholder": "휴대폰번호(-제외)",
+    "resend_cooldown": "재전송: {cooldown}s",
+    "send": "인증",
+    "resend": "재전송",
+    "verification_code_label": "인증코드",
+    "verification_code_placeholder": "인증코드",
+    "verify_cooldown": "인증 : {minutes}m {seconds}s",
+    "verify": "확인",
+    "verified": "완료",
+    "instruction": "입력한 휴대폰 번호로 인증코드가 전송돼요. 유효한 휴대폰번호를 입력해주세요."
+  },
+  "site_footer": {
+    "connect_the_health": "Connect the Health",
+    "company_name": "법인명 : 주식회사 위버케어",
+    "ceo_names": "대표자 : 고우균, 이은솔",
+    "business_registration_number": "사업자 등록 번호 : 336-87-00652"
+  },
+  "booking_section": {
+    "verification_required": "인증을 완료해주세요.",
+    "appointment_failed": "예약에 실패했습니다.",
+    "fill_all_required_fields": "필수 항목을 모두 입력해주세요."
+  },
+  "booking_complete": {
+    "title": "예약을 요청했어요",
+    "description": "병원에서 확인 후 예약이 확정됩니다. 입력한 이메일 주소로 예약정보가 발송되었으니 확인해주세요."
+  },
+  
+  "verify_auth_code": {
+    "error_code_not_found": "코드를 찾을 수 없습니다.",
+    "error_invalid_code": "잘못된 코드입니다.",
+    "error_failed_to_verify": "인증 코드 확인에 실패했습니다"
+  },
+  "make_appointment": {
+    "error_invalid_phone": "유효하지 않은 전화번호입니다",
+    "error_time_not_available": "예약 불가능한 시간입니다",
+    "error_failed_to_make_appointment": "예약에 실패했습니다",
+    "error_failed_to_send_confirmation_email": "확인 이메일 전송에 실패했습니다",
+    "confirmation_email": {
+      "subject": "예약 안내",
+      "title": "예약 안내",
+      "merchant_info_section": "병원정보",
+      "merchant_name_label": "병원명",
+      "phone_number_label": "전화번호",
+      "email_label": "이메일",
+      "homepage_label": "홈페이지",
+      "booking_details_section": "예약 내용",
+      "date_label": "날짜",
+      "time_label": "시간",
+      "booker_info_section": "신청자 정보",
+      "name_label": "이름",
+      "note_s1": "예약 변경",
+      "note_s2": " 혹은 ",
+      "note_s3": "취소",
+      "note_s4": "는 의원으로 직접 연락해주세요.",
+      "note_s5": "예약과 관련하여 궁금하신 사항 및 상담이 필요한 경우는 고객센터로 문의해주세요.",
+      "note_s6": "본 메일은 발신 전용 메일로 개인정보보호법 제20조의 2에 의거, 수신동의와 상관없이 발송되었습니다.",
+      "company_name": "주식회사 위버케어"
+    }
+  },
+  "product_selector": {
+    "title": "상품선택",
+    "not_selected": "미선택"
+  },
+  "auth_code_email": {
+    "email_subject": "인증 코드",
+    "error_resend_wait": "{seconds}초 후에 다시 시도해주세요.",
+    "error_failed_to_send": "인증 코드 전송에 실패했습니다",
+    "email_company_name": "주식회사 위버케어",
+    "title": "인증번호 안내",
+    "heading": "이메일 인증번호를 확인해주세요.",
+    "instruction": "아래 인증번호를 입력란에 정확하게 입력해주세요.",
+    "auth_code_label": "인증번호",
+    "validity_notice_prefix": "이 인증번호는 ",
+    "validity_notice_unit": "분",
+    "validity_notice_suffix": "간 유효합니다.",
+    "request_new": "시간이 지났을 경우, 인증번호를 다시 요청해주세요.",
+    "ignore_if_not_requested": "※ 본인이 요청하지 않은 인증 메일이라면 무시하셔도 좋습니다.",
+    "footer": "medipass | Connect the Health | 주식회사 위버케어"
+  },
+  "booking_request_email": {
+    "title": "예약 요청 접수 안내",
+    "heading": "님의 예약 요청이 접수되었습니다.",
+    "subheading": "병원에서 확인 후, 예약 확정 여부를 다시 알려드릴 예정입니다.",
+    "booking_info_title": "🕒 요청하신 예약 정보",
+    "merchant_name_label": "병원:",
+    "date_label": "날짜:",
+    "time_label": "시간:",
+    "booker_name_label": "이름:",
+    "booker_email_label": "이메일:",
+    "booker_contact_label": "연락처:",
+    "selected_product_label": "선택 상품:",
+    "request_message_label": "요청사항:",
+    "view_location_button": "병원 위치 보기",
+    "quick_contact_title": "💬 빠른 문의",
+    "kakaotalk": "카카오톡",
+    "line": "라인",
+    "wechat": "위챗",
+    "whatsapp": "왓츠앱",
+    "message_from_merchant_title": "🏥 병원에서 전하는 메시지",
+    "message_from_merchant_content": "예약 요청 주셔서 감사합니다. 병원 사정에 따라 예약 가능 여부가 달라질 수 있으니, 확정 메일을 꼭 확인해주세요.",
+    "merchant_info_title": "병원 정보 및 문의",
+    "phone_label": "전화:",
+    "email_label": "이메일:",
+    "homepage_label": "홈페이지:",
+    "footer": "medipass | Connect the Health | 주식회사 위버케어"
+  },
+  "booking_confirmed_email": {
+    "title": "예약 확정 안내",
+    "heading": "님의 예약이 확정되었습니다.",
+    "subheading": "아래에서 예약 상세 내역을 확인하세요.",
+    "booking_details_title": "📅 예약 상세 정보",
+    "merchant_name_label": "병원:",
+    "date_label": "날짜:",
+    "time_label": "시간:",
+    "booker_name_label": "이름:",
+    "booker_email_label": "이메일:",
+    "booker_contact_label": "연락처:",
+    "selected_product_label": "선택 상품:",
+    "request_message_label": "요청사항:",
+    "add_to_calendar_button": "캘린더에 추가",
+    "view_location_button": "병원 위치 보기",
+    "quick_contact_title": "💬 빠른 문의",
+    "message_from_merchant_content": "예약이 확정되었습니다. 예약 변경 또는 취소가 필요하시면 병원으로 직접 문의해 주세요. 방문 전 예약 시간과 위치를 다시 한 번 확인해 주세요.",
+    "kakaotalk": "카카오톡",
+    "line": "라인",
+    "wechat": "위챗",
+    "whatsapp": "왓츠앱",
+    "message_from_merchant_title": "🏥 병원에서 전하는 메시지",
+    "merchant_info_title": "병원 정보 및 문의",
+    "phone_label": "전화:",
+    "email_label": "이메일:",
+    "homepage_label": "홈페이지:",
+    "cancellation_policy": "※ 예약 변경 및 취소는 병원으로 직접 연락해 주세요.",
+    "footer": "medipass | Connect the Health | 주식회사 위버케어"
+  }
+}

@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS "appointment" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"language" varchar(10) NOT NULL,
+	"hospital_id" varchar(50) NOT NULL,
+	"schedule_id" varchar(50) NOT NULL,
+	"schedule_name" varchar(256) NOT NULL,
+	"appointment_id" varchar(50) NOT NULL,
+	"name" varchar(100) NOT NULL,
+	"country_code" varchar(6) NOT NULL,
+	"mobile" varchar(30) NOT NULL,
+	"email" varchar(100) NOT NULL,
+	"date" varchar(10) NOT NULL,
+	"time" varchar(10) NOT NULL,
+	"products" jsonb NOT NULL,
+	"request_details" text,
+	"referral_code" varchar(100),
+	"source_url" varchar(256),
+	"user_agent" varchar(512),
+	"referer" varchar(256),
+	"ip" varchar(50),
+	"created_at" timestamp (3) with time zone DEFAULT now() NOT NULL
+);

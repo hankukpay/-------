@@ -1,0 +1,1 @@
+ALTER TABLE "merchants" ADD COLUMN "entity_maps_link" text;

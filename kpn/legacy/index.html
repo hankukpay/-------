@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>한국결제시스템 - 페이 포털</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+   
+    <style>
+        :root {
+            --primary-color: #0056b3;
+            --secondary-bg: #f4f7f6;
+            --text-color: #333333;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: var(--secondary-bg);
+            color: var(--text-color);
+        }
+
+        /* 헤더 스타일 */
+        .main-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .main-header h1 {
+            font-weight: 700;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .main-header p {
+            opacity: 0.9;
+            font-size: 1rem;
+            margin: 0;
+        }
+
+        /* 탭 스타일 커스텀 */
+        .nav-tabs {
+            border-bottom: 2px solid #dee2e6;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+
+        .nav-tabs .nav-link {
+            color: #666;
+            font-weight: 500;
+            font-size: 1.1rem;
+            padding: 1rem 2rem;
+            border: none;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .nav-tabs .nav-link:hover {
+            color: var(--primary-color);
+            border-color: transparent;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--primary-color);
+            font-weight: 700;
+            border: none;
+            border-bottom: 3px solid var(--primary-color);
+            background-color: transparent;
+        }
+
+        /* 콘텐츠 영역 공통 */
+        .tab-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem 3rem;
+        }
+
+        /* 탭 1: 무이자 조회 스타일 */
+        .search-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .btn-search {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.5rem 2rem;
+        }
+        .btn-search:hover {
+            background-color: #004494;
+            color: white;
+        }
+
+        .result-table {
+            margin-top: 2rem;
+            text-align: left;
+            display: none; /* 초기엔 숨김 */
+        }
+       
+        /* 비회원 안내 영역 */
+        .no-member-area {
+            display: none;
+            margin-top: 2rem;
+            padding: 2rem;
+            background-color: #fff3cd;
+            border: 1px solid #ffeeba;
+            border-radius: 10px;
+            color: #856404;
+        }
+
+        .btn-consult {
+            background-color: #198754;
+            color: white;
+            font-weight: bold;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+            margin-top: 1rem;
+        }
+       
+        .btn-consult:hover {
+            background-color: #157347;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* 탭 2: CS 가이드 스타일 */
+        .guide-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+            overflow: hidden;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+        }
+
+        .section-header {
+            background-color: #e9ecef;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+
+        .badge-step {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-right: 0.8rem;
+        }
+
+        .section-header h3 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .guide-content {
+            padding: 1.5rem;
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1rem;
+            border-left: 4px solid var(--primary-color);
+        }
+
+        .image-container {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .image-box {
+            flex: 1;
+            min-width: 180px;
+            background-color: #fafafa;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            padding: 2rem 0; /* 이미지 없을 때 공간 확보용 */
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* 실제 이미지가 없을 때를 위한 플레이스홀더 스타일 */
+        .img-placeholder {
+            width: 64px;
+            height: 64px;
+            background-color: #ddd;
+            border-radius: 50%;
+            margin-bottom: 10px;
+        }
+
+        .caption {
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background-color: #28a745;
+            color: white;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+
+        .download-btn:hover {
+            background-color: #218838;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* 탭 3: 준비중 페이지 스타일 */
+        .preparing-box {
+            background-color: white;
+            border-radius: 15px;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .preparing-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: #ccc;
+        }
+
+        /* 탭 4: 고객센터 스타일 */
+        .contact-info-box {
+            background-color: #e7f1ff;
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+       
+        .contact-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .accordion-button:not(.collapsed) {
+            color: var(--primary-color);
+            background-color: #e7f1ff;
+            font-weight: bold;
+        }
+
+        .form-label {
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: #888;
+            border-top: 1px solid #eee;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 600px) {
+            .image-container { flex-direction: column; }
+            .nav-tabs .nav-link { padding: 0.8rem 1rem; font-size: 0.95rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 헤더 -->
+    <header class="main-header">
+        <h1>한국결제시스템</h1>
+        <p>병/의원 맞춤형 결제 솔루션 & 지원 포털</p>
+    </header>
+
+    <!-- 탭 네비게이션 -->
+    <ul class="nav nav-tabs" id="myTab" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="search-tab" data-bs-toggle="tab" data-bs-target="#search-pane" type="button" role="tab" aria-controls="search-pane" aria-selected="true">
+                병/의원 무이자 할부 조회
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="guide-tab" data-bs-toggle="tab" data-bs-target="#guide-pane" type="button" role="tab" aria-controls="guide-pane" aria-selected="false">
+                KPN 설치 및 오류 가이드
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="koces-tab" data-bs-toggle="tab" data-bs-target="#koces-pane" type="button" role="tab" aria-controls="koces-pane" aria-selected="false">
+                KOCES 설치 및 오류 가이드
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact-pane" type="button" role="tab" aria-controls="contact-pane" aria-selected="false">
+                고객센터 & FAQ
+            </button>
+        </li>
+    </ul>
+
+    <!-- 탭 콘텐츠 -->
+    <div class="tab-content" id="myTabContent">
+       
+        <!-- 탭 1: 무이자 할부 조회 -->
+        <div class="tab-pane fade show active" id="search-pane" role="tabpanel" aria-labelledby="search-tab">
+            <div class="search-container">
+                <div class="mb-4">
+                    <h2 class="fw-bold text-primary mb-2">🏥 우리 병원 무이자 혜택 조회</h2>
+                    <p class="text-muted">사업자등록번호를 입력하여 이번 달 카드사 혜택을 확인하세요.</p>
+                    <p class="small text-danger">* 테스트를 위해 '1234567890' 입력 시 성공, 그 외 번호는 실패로 처리됩니다.</p>
+                </div>
+
+                <div class="input-group mb-4">
+                    <input type="text" id="brnInput" class="form-control form-control-lg" placeholder="사업자번호 10자리 입력 (- 제외)" maxlength="10">
+                    <button class="btn btn-search btn-lg" onclick="searchData()">조회하기</button>
+                </div>
+
+                <!-- 결과 영역 (성공 시) -->
+                <div id="resultArea" class="result-table">
+                    <div class="d-flex justify-content-between align-items-end mb-3">
+                        <h4 id="monthTitle" class="mb-0 fw-bold">📅 조회 결과</h4>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="window.print()">🖨️ 결과 인쇄</button>
+                    </div>
+                   
+                    <div class="table-responsive">
+                        <table class="table table-hover table-bordered">
+                            <thead class="table-light text-center">
+                                <tr>
+                                    <th width="30%">카드사</th>
+                                    <th>무이자 혜택 상세</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cardBody">
+                                <!-- 자바스크립트로 데이터가 들어오는 곳 -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="text-muted mt-2 small text-end">* 본 혜택은 카드사 정책에 따라 예고 없이 변경될 수 있습니다.</p>
+                </div>
+
+                <!-- 비회원 안내 영역 (실패 시) -->
+                <div id="noMemberArea" class="no-member-area">
+                    <h4 class="fw-bold mb-2">⚠️ 등록되지 않은 병원입니다</h4>
+                    <p class="mb-3">한국결제시스템 가맹점이 아니거나, 정보가 일치하지 않습니다.<br>
+                    가맹점 가입을 원하시면 아래 버튼을 눌러 상담을 신청해주세요.</p>
+                   
+                    <!-- 구글 폼 링크 버튼 -->
+                    <a href="https://forms.gle/paEQ9Pu1jJ1gGhWA9" target="_blank" class="btn-consult">
+                        📞 신규 가입 상담 신청하기
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 탭 2: KPN 설치 및 오류 가이드 -->
+        <div class="tab-pane fade" id="guide-pane" role="tabpanel" aria-labelledby="guide-tab">
+           
+            <div class="alert alert-primary mb-4 text-center" role="alert">
+                💡 단말기 연동 오류 시 아래 순서대로 확인해 주세요.
+            </div>
+
+            <!-- STEP 1 (이미지 3개) -->
+            <section class="guide-card">
+                <div class="section-header">
+                    <span class="badge-step">STEP 1</span>
+                    <h3>FDK 에이전트 실행 권한 확인</h3>
+                </div>
+                <div class="guide-content">
+                    <p>FDK_Link 앱이 관리자 권한으로 실행되지 않아 발생하는 문제입니다.</p>
+                    <ul class="step-list">
+                        <li>앱을 검색하여 우클릭 후 <strong>[관리자 권한으로 실행]</strong>을 클릭합니다.</li>
+                        <li>사용자 계정 컨트롤 알림창에서 <strong>[예]</strong>를 선택합니다.</li>
+                        <li>작업 표시줄 트레이 아이콘에서 앱 실행 여부를 확인합니다.</li>
+                    </ul>
+                    <div class="image-container">
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">관리자 권한 실행</div>
+                        </div>
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">알림창 '예' 클릭</div>
+                        </div>
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">참고 이미지 3</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 2 (이미지 3개) -->
+            <section class="guide-card">
+                <div class="section-header">
+                    <span class="badge-step">STEP 2</span>
+                    <h3>장치 관리자 – 포트(COM1) 설정</h3>
+                </div>
+                <div class="guide-content">
+                    <p>장치 관리자에서 연결된 장치의 속성에 들어가 COM 포트 번호를 확인합니다.</p>
+                    <ul class="step-list">
+                        <li>윈도우 검색창에 '장치 관리자'를 입력하여 실행합니다.</li>
+                        <li>[USB Serial Port] 더블 클릭 → <strong>[포트 설정] 탭 → [고급]</strong> 클릭</li>
+                        <li>COM 포트 번호를 <strong>[COM1]</strong>로 변경하고 확인을 누릅니다.</li>
+                    </ul>
+                    <div class="image-container">
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">장치 관리자 목록</div>
+                        </div>
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">포트 설정 탭</div>
+                        </div>
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">고급 설정 화면</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!-- STEP 3 (이미지 1개) -->
+             <section class="guide-card">
+                <div class="section-header">
+                    <span class="badge-step">STEP 3</span>
+                    <h3>닥터팔레트 – 단말기 설정</h3>
+                </div>
+                <div class="guide-content">
+                    <p>프로그램 내 수납 설정이 올바르게 되어 있는지 확인합니다.</p>
+                    <ul class="step-list">
+                        <li>닥터팔레트 수납 설정 메뉴 진입</li>
+                        <li>단말기 목록에서 <strong>[한국결제네트워크]</strong> 선택 후 저장</li>
+                    </ul>
+                    <div class="image-container">
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">닥터팔레트 설정 화면</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!-- STEP 4 (이미지 2개) -->
+             <section class="guide-card">
+                <div class="section-header">
+                    <span class="badge-step">STEP 4</span>
+                    <h3>전용선 파손 확인 (하드웨어)</h3>
+                </div>
+                <div class="guide-content">
+                    <p>케이블의 물리적 파손 여부를 확인합니다.</p>
+                    <ul class="step-list">
+                        <li>USB 전용선 연결 부위 꺾임 확인</li>
+                        <li>내부 전선 노출 시 케이블 교체 필요</li>
+                    </ul>
+                    <div class="image-container">
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">파손 부위 확인 1</div>
+                        </div>
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">파손 부위 확인 2</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 다운로드 섹션 -->
+            <section class="text-center py-4">
+                <h3 class="text-primary fw-bold mb-3">에이전트 설치 파일 다운로드</h3>
+                <p class="mb-4">문제 해결이 되지 않거나 재설치가 필요한 경우 아래 파일을 다운로드하세요.</p>
+               
+                <div>
+                    <a href="https://pay.pltt.cloud/downloads/FDK_Module_Web_20230523_REAL_SVR.zip" class="download-btn" download>
+                        💾 KPN 에이전트 설치파일
+                    </a>
+                    <a href="https://pay.pltt.cloud/downloads/CDM2123620_Setup.zip" class="download-btn" style="background-color: #6c757d;" download>
+                        ⚙️ USB Serial Port 드라이버 설치파일
+                    </a>
+                </div>
+                <p class="text-muted mt-3 small">
+                    * 다운로드가 시작되지 않으면 우클릭 후 '다른 이름으로 링크 저장'을 선택하세요.
+                </p>
+            </section>
+        </div>
+
+        <!-- 탭 3: KOCES 설치 및 오류 가이드 -->
+        <div class="tab-pane fade" id="koces-pane" role="tabpanel" aria-labelledby="koces-tab">
+           
+            <div class="alert alert-primary mb-4 text-center" role="alert">
+                💡 KOCES 단말기 연동 오류 시 아래 순서대로 확인해 주세요.
+            </div>
+
+            <!-- STEP 1 (이미지 1개) -->
+            <section class="guide-card">
+                <div class="section-header">
+                    <span class="badge-step">STEP 1</span>
+                    <h3>KOCES 에이전트 실행 상태 확인</h3>
+                </div>
+                <div class="guide-content">
+                    <p>바탕화면 우측 하단 트레이 아이콘에서 KOCES 에이전트가 실행 중인지 확인합니다.</p>
+                    <ul class="step-list">
+                        <li>작업 표시줄 트레이(시계 옆)에 <strong>'KocseWebService' 로고 아이콘</strong>이 있는지 확인합니다.</li>
+                        <li>아이콘이 없다면 앱을 검색하여 <strong>[KocseWebService]</strong>를 우클릭하여 <strong>[관리자 권한으로 실행]</strong>해 주세요.</li>
+                    </ul>
+                    <div class="image-container">
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">트레이 아이콘 확인</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 2 (이미지 2개) -->
+             <section class="guide-card">
+                <div class="section-header">
+                    <span class="badge-step">STEP 2</span>
+                    <h3>장치 관리자 포트(COM) 확인</h3>
+                </div>
+                <div class="guide-content">
+                    <p>PC가 단말기를 올바르게 인식하고 있는지 포트 번호를 확인합니다.</p>
+                    <ul class="step-list">
+                        <li><strong>[장치 관리자]</strong> 실행 후 '포트(COM & LPT)' 항목을 클릭합니다.</li>
+                        <li>KOCES 장치(또는 USB Serial Port)가 잡혀있는 <strong>COM 포트 번호</strong>를 확인합니다.</li>
+                        <li>KOCES 에이전트 환경설정에서 해당 포트 번호와 동일하게 설정되어 있는지 확인합니다.</li>
+                    </ul>
+                    <div class="image-container">
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">장치 관리자 목록</div>
+                        </div>
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">포트 확인</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 3 (이미지 1개) -->
+             <section class="guide-card">
+                <div class="section-header">
+                    <span class="badge-step">STEP 3</span>
+                    <h3>닥터팔레트 – 단말기 설정</h3>
+                </div>
+                <div class="guide-content">
+                    <p>프로그램 내 수납 설정이 올바르게 되어 있는지 확인합니다.</p>
+                    <ul class="step-list">
+                        <li>닥터팔레트 수납 설정 메뉴 진입</li>
+                        <li>단말기 목록에서 <strong>[한국결제네트워크]</strong> 선택 후 저장</li>
+                    </ul>
+                    <div class="image-container">
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">닥터팔레트 설정 화면</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STEP 4 (이미지 2개) -->
+             <section class="guide-card">
+                <div class="section-header">
+                    <span class="badge-step">STEP 4</span>
+                    <h3>전용선 파손 확인 (하드웨어)</h3>
+                </div>
+                <div class="guide-content">
+                    <p>케이블의 물리적 파손 여부를 확인합니다.</p>
+                    <ul class="step-list">
+                        <li>USB 전용선 연결 부위 꺾임 확인</li>
+                        <li>내부 전선 노출 시 케이블 교체 필요</li>
+                    </ul>
+                    <div class="image-container">
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">파손 부위 확인 1</div>
+                        </div>
+                        <div class="image-box">
+                            <div class="img-placeholder"></div>
+                            <div class="caption">파손 부위 확인 2</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 다운로드 섹션 -->
+            <section class="text-center py-4">
+                <h3 class="text-primary fw-bold mb-3">KOCES 설치 파일 다운로드</h3>
+                <p class="mb-4">문제 해결이 되지 않거나 재설치가 필요한 경우 아래 파일을 다운로드하세요.</p>
+               
+                <div>
+                    <!-- 실제 파일 링크가 있다면 href="#" 부분을 수정해서 사용하세요 -->
+                    <a href="#" class="download-btn" onclick="alert('다운로드 링크를 준비 중입니다.'); return false;">
+                        💾 KOCES 에이전트 설치파일
+                    </a>
+                    <a href="#" class="download-btn" style="background-color: #6c757d;" onclick="alert('다운로드 링크를 준비 중입니다.'); return false;">
+                        ⚙️ USB Serial Port 드라이버 설치파일
+                    </a>
+                </div>
+                <p class="text-muted mt-3 small">
+                    * 다운로드가 시작되지 않으면 우클릭 후 '다른 이름으로 링크 저장'을 선택하세요.
+                </p>
+            </section>
+        </div>
+
+        <!-- 탭 4: 고객센터 & FAQ (내용 수정됨) -->
+        <div class="tab-pane fade" id="contact-pane" role="tabpanel" aria-labelledby="contact-tab">
+           
+            <div class="contact-info-box">
+                <div class="contact-icon">🎧</div>
+                <h3>무엇을 도와드릴까요?</h3>
+                <p class="mb-1 fs-5"><strong>기술지원 센터:</strong> 010-8251-4987</p>
+            </div>
+           
+            <!-- ... existing FAQ code ... -->
+            <h4 class="fw-bold mb-3 ms-2">💬 자주 묻는 질문 (FAQ)</h4>
+            <div class="accordion mb-5" id="faqAccordion">
+                <!-- FAQ 1 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                            Q1. 부가가치세 자료 요청은 어떻게 하나요?
+                        </button>
+                    </h2>
+                    <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            <strong>010-8251-4987</strong>로 받으실 이메일 주소를 문자로 남겨주세요. 확인 후 발송해 드립니다.<br>
+                            <span class="text-danger small">(참고: 과세/비과세 분리 자료는 팩스(FAX) 전송이 불가하므로 반드시 이메일을 이용해 주세요.)</span>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 2 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                            Q2. 결제 취소가 안 될 때는 어떻게 하나요?
+                        </button>
+                    </h2>
+                    <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            <ul>
+                                <li>고액 결제 건의 경우, 보안상 단말기 즉시 취소가 제한될 수 있으니 해당 카드사 고객센터로 직접 문의해 주셔야 합니다.</li>
+                                <li class="mt-2">또한, <strong>각종 페이(간편결제)</strong>는 실물 카드가 아닌 결제하셨던 앱(App)을 구동하여 단말기에 대주셔야 취소 처리가 가능합니다.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 3 -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                            Q3. 카카오페이, 토스페이, 제로페이 등은 별도 가맹점 신청이 필요한가요?
+                        </button>
+                    </h2>
+                    <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            <p><strong>삼성페이, 애플페이, 네이버페이</strong>는 별도 신청 없이 단말기에서 즉시 결제가 가능합니다.</p>
+                            <p class="mb-0">단, <strong>카카오페이, 토스페이, 제로페이, 지역화폐</strong>는 별도로 가맹점 신청을 완료해 주셔야 결제가 가능합니다.</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- FAQ 4 (가맹점 신청 서류) -->
+                <div class="accordion-item">
+                    <h2 class="accordion-header" id="headingFour">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                            Q4. 가맹점 신청시 필수서류
+                        </button>
+                    </h2>
+                    <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#faqAccordion">
+                        <div class="accordion-body">
+                            <h5 class="fw-bold text-primary mb-3">🏥 병/의원 카드단말기 가맹점 신청 서류</h5>
+                            <p class="text-muted mb-4">원활한 카드사 심사를 위해 아래 서류를 준비하여 문자(또는 팩스)로 전송 부탁드립니다.</p>
+
+                            <div class="card bg-light mb-3">
+                                <div class="card-body">
+                                    <h6 class="fw-bold">1. 개인 병원 (개인사업자)</h6>
+                                    <p class="small text-secondary">대부분의 동네 의원, 치과, 한의원 등이 해당됩니다.</p>
+                                    <ul class="small">
+                                        <li>사업자등록증 사본 1부</li>
+                                        <li>대표 원장님 신분증 (앞면)</li>
+                                        <li>입금 받으실 통장 사본 (대표자 명의)</li>
+                                        <li>의료기관 개설신고필증 (필수)</li>
+                                        <li>병원 간판 사진 2장</li>
+                                        <li>병원 내부 사진 2장</li>
+                                        <li>병원 전화번호 / 병원 이메일 주소</li>
+                                        <li class="text-danger">※ 공동대표(공동원장)일 경우: 공동대표 전원의 신분증이 필요합니다.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <div class="card bg-light mb-4">
+                                <div class="card-body">
+                                    <h6 class="fw-bold">2. 의료법인 / 병원 (법인사업자)</h6>
+                                    <p class="small text-secondary">서류의 유효기간(발급일 3개월 이내)을 꼭 확인해 주세요.</p>
+                                    <ul class="small">
+                                        <li>사업자등록증 사본 1부</li>
+                                        <li>법인 등기부등본 (말소사항 포함 / 3개월 이내)</li>
+                                        <li>법인 인감증명서 (3개월 이내)</li>
+                                        <li>주주 명부 (3개월 이내)</li>
+                                        <li>대표자 신분증 / 법인 통장 사본</li>
+                                        <li>의료기관 개설신고필증</li>
+                                        <li>병원 간판 사진 2장 / 병원 내부 사진 2장</li>
+                                        <li>병원 전화번호 / 병원 이메일 주소</li>
+                                        <li class="text-danger">※ 공동대표(공동원장)일 경우: 공동대표 전원의 신분증이 필요합니다.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <h6 class="fw-bold mb-2">📸 병원 필수 사진 가이드</h6>
+                            <p class="small text-muted">심사 승인을 위해 병원의 실체가 명확히 확인되어야 합니다.</p>
+                            <ul class="small mb-4">
+                                <li><strong>외부 간판:</strong> 병원 상호가 보이는 외부 간판 또는 건물 층별 안내판</li>
+                                <li><strong>접수대(데스크):</strong> 고객 접수가 이루어지는 안내 데스크 전경</li>
+                                <li><strong>진료실/내부:</strong> 진료실 내부 또는 의료 기기가 비치된 공간</li>
+                            </ul>
+
+                            <div class="alert alert-primary border-0" role="alert">
+                                <h6 class="fw-bold mb-2">📩 서류 보내주실 곳</h6>
+                                <p class="mb-0 small">준비된 서류는 사진을 찍어 아래 번호 혹은 이메일로 보내주시면 즉시 접수됩니다.</p>
+                                <hr>
+                                <p class="mb-1"><strong>담당자 직통 :</strong> 010-8251-4987</p>
+                                <p class="mb-0"><strong>이메일 주소 :</strong> info@hankukpay.com</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="fw-bold mb-3 ms-2">📧 1:1 온라인 문의</h4>
+            <div class="card p-4 shadow-sm border-0">
+                <!-- mailto 기능 적용 (서버 없이 이메일 발송) -->
+                <form id="contactForm">
+                    <div class="mb-3">
+                        <label for="hospitalName" class="form-label">병원/의원명</label>
+                        <input type="text" class="form-control" id="hospitalName" placeholder="예: 한국내과" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="contactNumber" class="form-label">연락처</label>
+                        <input type="tel" class="form-control" id="contactNumber" placeholder="010-0000-0000" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="inquiryText" class="form-label">문의 내용</label>
+                        <textarea class="form-control" id="inquiryText" rows="4" placeholder="문의하실 내용을 자세히 적어주세요." required></textarea>
+                    </div>
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">문의하기</button>
+                        <button type="button" class="btn btn-outline-secondary" onclick="copyEmail()">이메일 주소 복사하기 (info@hankukpay.com)</button>
+                    </div>
+                </form>
+                <div class="alert alert-light text-center mt-3 small text-muted border">
+                    <strong>ℹ️ 안내:</strong> '문의하기' 버튼을 누르면 사용자 PC/모바일의 <strong>기본 메일 앱</strong>이 실행됩니다.<br>
+                    메일 앱이 열리지 않는 경우, <strong>[이메일 주소 복사하기]</strong>를 눌러 직접 메일을 보내주세요.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <footer>
+        <p>© 2026 Korea Payment Systems. All rights reserved.</p>
+        <p class="small">본 사이트는 닥터팔레트 사용 병의원을 위한 기술지원 및 정보제공 목적으로 운영됩니다.</p>
+    </footer>
+
+    <!-- Bootstrap JS (탭 기능을 위해 필수) -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // 무이자 할부 조회 기능
+        function searchData() {
+            const brn = document.getElementById('brnInput').value;
+            const resultArea = document.getElementById('resultArea');
+            const noMemberArea = document.getElementById('noMemberArea');
+            const cardBody = document.getElementById('cardBody');
+           
+            // 초기화
+            resultArea.style.display = 'none';
+            noMemberArea.style.display = 'none';
+
+            // 유효성 검사
+            if(brn.length < 10) {
+                alert("사업자등록번호 10자리를 정확히 입력해주세요.");
+                return;
+            }
+
+            // [테스트 로직]
+            if (brn === '1234567890') {
+                // 성공 케이스
+                const today = new Date();
+                document.getElementById('monthTitle').innerText = `📅 ${today.getMonth() + 1}월 신용카드 무이자 할부 안내`;
+
+                cardBody.innerHTML = '<tr><td colspan="2" class="text-center py-4 text-secondary">조회 중입니다...</td></tr>';
+                resultArea.style.display = 'block';
+
+                const mockResponse = {
+                    success: true,
+                    data: [
+                        ["신한카드", "2~3개월 무이자 / 10, 12개월 부분무이자"],
+                        ["삼성카드", "2~5개월 무이자"],
+                        ["현대카드", "2~3개월 무이자 / 6, 10, 12개월 부분무이자"],
+                        ["KB국민카드", "2~3개월 무이자"],
+                        ["롯데카드", "2~4개월 무이자"],
+                        ["BC카드", "2~3개월 무이자 (법인 제외)"],
+                        ["NH농협카드", "2~4개월 무이자"]
+                    ]
+                };
+
+                setTimeout(() => {
+                    cardBody.innerHTML = "";
+                    mockResponse.data.forEach(row => {
+                        cardBody.innerHTML += `
+                            <tr>
+                                <td class="fw-bold bg-light">${row[0]}</td>
+                                <td>${row[1]}</td>
+                            </tr>
+                        `;
+                    });
+                }, 500);
+
+            } else {
+                // 실패 케이스
+                alert('한국결제시스템 사용 병/의원이 아닙니다.');
+                noMemberArea.style.display = 'block';
+            }
+        }
+
+        // 엔터키 입력 시 조회 실행
+        document.getElementById("brnInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                searchData();
+            }
+        });
+
+        // 이메일 주소 복사 기능
+        function copyEmail() {
+            const email = 'info@hankukpay.com';
+            navigator.clipboard.writeText(email).then(() => {
+                alert('이메일 주소가 복사되었습니다.\n사용하시는 메일함에서 붙여넣기(Ctrl+V)하여 문의해주세요.');
+            }).catch(err => {
+                alert('복사에 실패했습니다. 직접 입력해주세요: ' + email);
+            });
+        }
+
+        // 1:1 문의 폼 메일 발송 기능 (mailto 방식)
+        document.getElementById("contactForm").addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            const hospitalName = document.getElementById("hospitalName").value;
+            const contactNumber = document.getElementById("contactNumber").value;
+            const inquiryText = document.getElementById("inquiryText").value;
+
+            // 안내 메시지
+            if(!confirm("사용 중인 기기의 기본 메일 앱을 실행하여 메일을 작성합니다.\n계속하시겠습니까?\n(메일 앱이 없는 경우 '취소'를 누르고 이메일 주소를 복사하여 이용해주세요.)")) {
+                return;
+            }
+
+            // 메일 내용 구성
+            const subject = `[1:1 문의] ${hospitalName}`;
+            const body = `병원명: ${hospitalName}%0D%0A연락처: ${contactNumber}%0D%0A%0D%0A문의내용:%0D%0A${inquiryText}`;
+
+            // mailto 링크 실행 (사용자 기본 메일 앱 오픈)
+            window.location.href = `mailto:info@hankukpay.com?subject=${subject}&body=${body}`;
+        });
+    </script>
+</body>
+</html>

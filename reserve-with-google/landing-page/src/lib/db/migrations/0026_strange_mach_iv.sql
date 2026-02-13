@@ -1,0 +1,1 @@
+ALTER TABLE "ad_landings" ALTER COLUMN "name" DROP DEFAULT;

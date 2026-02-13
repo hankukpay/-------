@@ -1,0 +1,1 @@
+ALTER TABLE "ad_landings" ADD COLUMN "name" text DEFAULT '1' NOT NULL;

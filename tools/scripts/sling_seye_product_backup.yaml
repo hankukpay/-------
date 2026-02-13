@@ -1,0 +1,14 @@
+source: SEYE
+target: SEYE_BACKUP
+
+defaults:
+  mode: full-refresh
+  object: homepage_backup.{run_timestamp}_{stream_table}
+
+streams:
+  fdw_seye_prod__public.*:
+
+
+env:
+  SLING_LOADED_AT_COLUMN: false
+  SLING_ALLOW_EMPTY: true

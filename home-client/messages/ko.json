@@ -1,0 +1,295 @@
+{
+  "AppointmentFormBlock": {
+    "allEventsApply": "선택한 이벤트가 모두 적용되는 기간이에요.",
+    "itemUnit": "개",
+    "availableProcedures": "예약 가능 시술",
+    "mandatoryAgreement": "필수동의",
+    "timeSelectionRequired": "시간을 선택해주세요.",
+    "partialEventsWarning": "⚠️ 선택한 이벤트 중 일부만 적용되는 기간이에요.",
+    "viewDetails": "상세보기",
+    "totalEstimatedPayment": "총 결제 예상 금액",
+    "vatExcluded": "VAT 별도",
+    "timeSelection": "시간 선택",
+    "privacyConsentRequired": "[필수] 개인정보 수집 이용 동의",
+    "someEventsApply": "선택한 이벤트 중 일부만 적용되는 기간이에요. 상단 리스트에서 확인하세요.",
+    "browseProcedures": "다른 상품 둘러보기",
+    "requestDetails": "요청사항",
+    "complete": "완료",
+    "bookAppointment": "예약하기",
+    "ageConfirmationRequired": "[필수] 예약자가 만 14세 이상이에요.",
+    "noEventsApplyWarning": "⚠️ 선택한 이벤트 모두 해당 기간에 적용할 수 없어요.",
+    "selectedProcedure": "선택 시술",
+    "mandatoryAgreementConsentRequired": "필수사항에 모두 동의해주세요.",
+    "availableProceduresCount": "예약가능 시술 갯수",
+    "currencyUnit": "원",
+    "reservationFull": "선택하신 시간의 예약이 마감되었습니다. 다른 시간을 선택해 주세요.",
+    "eventNoticeRequired": "[필수] 이벤트 가격 및 시행 기간 등의 세부 사항은 수시로 변경될 수 있습니다.",
+    "sleepAnesthesiaRequired": "[필수] 수면마취 가능 여부는 반드시 사전 확인이 필요합니다.\n당일 또는 하루 전 수면마취를 원하시는 경우, 반드시 병원으로 연락해 주세요.",
+    "excludedProceduresNotice": "일부 시술이 제외됐어요.",
+    "excludedProceduresDetail": "해당 날짜에 적용할 수 없는 이벤트가 있어 일부 시술이 제외됐어요. 아래 리스트에서 확인해주세요.",
+    "confirm": "확인",
+    "loadingCalendar": "예약 가능한 날짜를 불러오는 중입니다...",
+    "loadingTimeSlots": "예약 가능한 시간을 불러오는 중입니다...",
+    "timeSlotsUnavailable": "선택한 날짜에는 예약 가능한 시간이 없어요."
+  },
+  "AppointmentEditForm": {
+    "editAppointment": "예약 변경",
+    "cancelAppointment": "예약 취소",
+    "keepAppointment": "예약 유지",
+    "appointmentEdited": "예약을 변경했어요.",
+    "appointmentCancelled": "예약을 취소했어요.",
+    "confirmCancellation": "예약을 취소할까요?",
+    "appointmentEditedFailed": "예약 변경에 실패했어요.\n전화 또는 카카오톡으로 문의해주세요."
+  },
+  "UpcomingAppointment": {
+    "cancelAppointment": "예약 취소",
+    "keepAppointment": "예약 유지",
+    "appointmentCancelled": "예약을 취소했어요.",
+    "confirmCancellation": "예약을 취소할까요?",
+    "appointmentEditedFailed": "예약 변경에 실패했어요.\n전화 또는 카카오톡으로 문의해주세요.",
+    "rescheduleAppointment": "일정 변경",
+    "availableServices": "예약 가능 시술",
+    "totalEstimatedPayment": "총 결제 예상 금액",
+    "vatExcluded": "VAT 별도",
+    "itemUnit": "개",
+    "currencyUnit": "원"
+  },
+  "AppointeeInfoBlock": {
+    "appointmentInfo": "예약정보",
+    "userName": "이름",
+    "birthDate": "생년월일(YYYYMMDD)",
+    "requestDetails": "요청사항",
+    "emailPlaceholder": "이메일 주소 (예: doctor@doctor.com)",
+    "invalidEmail": "이메일 주소를 정확히 입력해주세요.",
+    "invalidBirthDate": "8자리 형식(YYYYMMDD)으로 입력해주세요."
+  },
+  "CartItemListBlock": {
+    "addMoreProcedures": "다른 시술 추가",
+    "selectAll": "전체선택",
+    "selectItemsForReservation": "예약할 상품을 선택해주세요.",
+    "cartTitle": "장바구니",
+    "emptyCartMessage": "담긴 시술이 없어요",
+    "browseProcedures": "시술 둘러보기",
+    "reserve": "예약",
+    "consultationRequired": "내원 상담 후 비용안내",
+    "deleteSelected": "선택삭제",
+    "noEventPeriod": "이벤트 기간이 아니에요",
+    "addToCartPrompt": "원하는 시술을 장바구니에 담아보세요.",
+    "totalPrice": "총 결제 예상 금액",
+    "vatExcluded": "VAT 별도",
+    "procedureAdjustmentInfo": "고객님에게 알맞은 시술을 위해 상품과 용량이 달라질 수 있어요.",
+    "currencyUnit": "원",
+    "selectedItemCount": "선택한 시술 개수",
+    "paymentReminder": "결제는 내원 후 진행해주세요.",
+    "itemUnit": "개"
+  },
+  "HomeAppointmentBlock": {
+    "addProcedure": "시술 담기",
+    "selectDateDescription": "시술 날짜를 선택해요",
+    "selectDate": "날짜 선택",
+    "easyBooking": "쉽고 빠르게 예약해요",
+    "addProcedureDescription": "원하는 시술을 담아요",
+    "confirmBookingDescription": "즉시 시술 예약이 확정돼요",
+    "confirmBooking": "예약 확정"
+  },
+  "HomeBestEvent": {
+    "bestEventTitle": "베스트 이벤트",
+    "bestEventDescription": "인기 시술 이벤트를 확인해보세요.",
+    "viewDetails": "자세히"
+  },
+  "HomeEventBlock": {
+    "eventTitle": "이벤트",
+    "eventDescription": "최신 이벤트를 확인해보세요"
+  },
+  "HomeLocationBlock": {
+    "clinicAddress": "서울특별시 서초구 에이프로스퀘어 10층",
+    "locationTitle": "세예 클리닉 오시는 길",
+    "locationDescription": "신논현역 7번 출구, 강남역 10번 출구 도보 5분 거리에 있어요."
+  },
+  "HomeBanner": {
+    "clinicName": "세예클리닉",
+    "viewDetails": "자세히",
+    "bannerTitle": "세상의 모든 아름다움,",
+    "bannerDescription": "여러분의 일상에는 어떤 아름다움이 자리잡고 있나요? 세상에는 무수히 많은 아름다움이 존재합니다. 저마다 생각하는 아름다움도 다양하며, 그 아름다움을 바라보는 시각 또한 다릅니다. 그렇기에 한 가지로 정의할 수 없는 것이 아름다움의 본질입니다. 세예 클리닉은 다양한 아름다움을 존중하며, 저마다 원하는 아름다움을 모두가 가질 수 있도록 세상의 모든 예쁨을 담아냅니다.",
+    "eventLink": "이벤트 보러가기"
+  },
+  "NavTop": {
+    "home": "홈",
+    "procedureGuide": "시술 안내",
+    "event": "이벤트",
+    "introduction": "세예 소개",
+    "brandStory": "브랜드 스토리",
+    "staff": "의료진 소개",
+    "blog": "블로그",
+    "appointmentChange": "예약 변경"
+  },
+  "IdentityVerificationModule": {
+    "emailPlaceholder": "이메일 주소 (예: doctor@doctor.com)",
+    "verificationCodeSent": "인증번호가 발송되었습니다.",
+    "verificationCodeRequestFailed": "인증번호 발송에 실패했어요. 잠시 후 다시 시도해주세요.",
+    "invalidEmail": "이메일 주소를 정확히 입력해주세요.",
+    "identityVerification": "본인인증",
+    "invalidVerificationCode": "올바른 인증 번호를 입력해주세요.",
+    "verificationCode": "인증번호",
+    "userName": "이름",
+    "verificationCodeIncorrect": "인증번호가 올바르지 않습니다.",
+    "alreadyVerified": "이미 인증이 완료되었습니다.",
+    "verificationCodeConfirmed": "인증번호가 확인되었습니다.",
+    "phoneNumberPlaceholder": "휴대폰번호(-제외)",
+    "invalidPhoneNumber": "휴대폰 번호를 정확히 입력해주세요.",
+    "confirm": "확인",
+    "verificationInfo": "본인인증 완료 후 입력한 이메일 주소로 예약정보가 발송돼요.",
+    "verificationCodeAlreadySent": "이미 인증번호가 발송되었습니다.",
+    "verificationCodeMismatch": "인증번호가 일치하지 않아요",
+    "verify": "인증"
+  },
+  "EventPopup": {
+    "close": "닫기",
+    "hideFor3Days": "3일간 보지 않기"
+  },
+  "HomeCategoryBlock": {
+    "viewDetails": "자세히",
+    "viewAllCategories": "카테고리 모두 보기",
+    "categoryDescription": "인기 있는 시술 순서로 나열했어요.",
+    "categoryTitle": "카테고리"
+  },
+  "SearchedProductsBlock": {
+    "goBackButton": "이전으로",
+    "searchButton": "검색",
+    "noResultsMessage": "검색 결과가 없어요",
+    "searchSuggestion": "시술 카테고리나 시술명으로 검색해보세요.",
+    "searchExample": "(예: 필러, 울쎄라)",
+    "searchResultsCount": "검색결과({count}건)"
+  },
+  "CartToast": {
+    "goToCart": "장바구니로 이동",
+    "addedProcedure": "시술을 담았어요."
+  },
+  "NavBottom": {
+    "businessRegistrationNumber": "사업자등록번호",
+    "representativeName": "이은솔",
+    "companyAddress": "서울 서초구 서초대로77길 55, 10층",
+    "privacyOfficer": "개인정보관리책임자",
+    "companyName": "세예의원",
+    "representative": "대표",
+    "email": "이메일",
+    "parkingInfo": "건물 내 주차 가능하나, 공간이 협소하므로 대중교통 이용을 권장드립니다. (시술 시 1시간 무료 주차 지원)",
+    "afterCareNotice": "시술 후 주의 사항",
+    "phoneNumber": "유선전화",
+    "phoneNumberValue": "0507-1345-5928",
+    "operatingHours": "운영 시간 : 평일/야간진료 10:30~21:00, 주말 10:30~19:00 (접수 마감 : 진료 종료 1시간 전)"
+  },
+  "ProductsPage": {
+    "productCount": "시술상품({count}건)",
+    "relatedPostCTA": "더보기",
+    "metadataTitle": "{name} 가격, 효과, 부작용 완벽 분석! 가장 안전하고 효과적인 시술 방법은? | 세예클리닉"
+  },
+  "TextAmount": {
+    "currencyUnit": "원",
+    "consultationRequired": "내원 상담 후 비용안내",
+    "consultationNotice": "상담 후 안내"
+  },
+  "AppointmentCompleted": {
+    "appointmentCompletedMessage01": "님의 시술 예약을",
+    "emailSentConfirmation02": "발송되었으니 확인해주세요.",
+    "goToHome": "홈으로",
+    "emailSentConfirmation01": "입력한 이메일 주소로 예약정보가",
+    "appointmentCompletedMessage02": "완료했어요!"
+  },
+  "CartProductItem": {
+    "remove": "삭제",
+    "postVisitCostNotice": "내원 후 비용 안내",
+    "paymentCompleted": "결제 완료"
+  },
+  "HotDealBlock": {
+    "hotDealTitle": "인기시술",
+    "hotDealDescription": "이벤트 중인 시술을 확인해보세요",
+    "addProcedure": "시술담기",
+    "vatExcluded": "VAT 별도"
+  },
+  "SearchProductInputBlock": {
+    "searchPlaceholder": "원하는 시술을 검색해보세요"
+  },
+  "HomeSearchBlock": {
+    "searchPlaceholder": "원하는 시술을 검색해보세요"
+  },
+  "Calendar": {
+    "calendarTitle": "날짜선택",
+    "calendarPrompt": "날짜를 선택해주세요."
+  },
+  "SubCategory": {
+    "viewDetails": "자세히"
+  },
+  "EventListBlock": {
+    "limitedTimeEvent": "기간 한정 이벤트"
+  },
+  "IntroductionPage": {
+    "introduceMedicalTeam": "세예클리닉 의료진을\n소개합니다",
+    "gatheredForBeauty": "세상의 모든 아름다움을 위해\n세예클리닉에 모였습니다",
+    "meetAllBeauty": "세예클리닉에서\n세상 모든 예쁨을 만나보세요"
+  },
+  "loginModule": {
+    "phoneAuth": "휴대폰번호로 인증하기",
+    "verify": "인증",
+    "confirm": "확인",
+    "verificationCode": "인증번호",
+    "phoneNumberPlaceholder": "휴대폰번호(-제외)",
+    "invalidPhoneNumber": "휴대폰 번호를 정확히 입력해주세요.",
+    "phoneInfoDescription": "예약 시 입력했던 휴대폰 정보로 나의 예약 정보를 확인하고 변경, 취소할 수 있어요.",
+    "checkReservation": "예약확인",
+    "verificationCodeSent": "인증번호가 발송되었습니다.",
+    "verificationCodeRequestFailed": "인증번호 발송에 실패했어요. 잠시 후 다시 시도해주세요.",
+    "alreadyVerified": "이미 인증이 완료되었습니다.",
+    "verificationCodeConfirmed": "인증번호가 확인되었습니다.",
+    "verificationCodeIncorrect": "인증번호가 올바르지 않습니다."
+  },
+  "UserInfoModule": {
+    "userName": "님",
+    "logout": "로그아웃",
+    "logoutSuccess": "로그아웃했어요",
+    "confirmLogout": "정말 로그아웃할까요?",
+    "cancel": "취소",
+    "upcomingReservationNotice": "다가오는 예약이/건/있어요."
+  },
+  "MyPage": {
+    "appointments": "예약확인"
+  },
+  "EditAppointmentPage": {
+    "rescheduleAppointment": "예약 일정 변경"
+  },
+  "EmptyUpcomingAppointmentsBlock": {
+    "noUpcomingAppointments": "예약 내역이 없어요.",
+    "goToEvents": "이벤트 둘러보기"
+  },
+  "BrandStoryPage": {
+    "story_0": "세상의 모든 예쁨\n세예클리닉",
+    "desc_0": "당신만의 아름다움을 발견하고\n실현하도록 돕는 세예클리닉입니다.\n진정한 아름다움을 세예클리닉에서 경험해보세요.",
+    "story_1": "당신의 아름다움이\n특별해지는 순간",
+    "desc_1": "트렌디한 감각을 지닌 전문가와 최신 장비로,\n검증된 시술로 당신의 아름다움이\n더욱 빛나도록 최선을 다합니다.",
+    "story_2": "당신의 발걸음을\n위한 모든 시간",
+    "desc_2": "세예클리닉은 365일 연중무휴로 평일 밤 9시까지\n운영하며, 사전 및 당일 예약을 통해 언제 어디서나\n아름다움을 경험할 수 있도록 지원합니다.",
+    "story_3": "세상에서 가장\n예뻐지는 공간",
+    "desc_3": "첫 만남부터 시작되는 아름다움의 경험,\n세련된 세예클리닉 공간에서\n당신의 아름다움을 찾아보세요."
+  },
+  "FloatingButtonModule": {
+    "contactLabel": "연락하기"
+  },
+  "FloatingReservationButtons": {
+    "visitReservationLabel": "👟 재방문 예약",
+    "consultReservationLabel": "🧚🏻‍️ 간편 상담 예약",
+    "visitReservationTooltip": "이전 시술, 추가 예약이 필요하신가요?\n기존에 결제한 시술을 간편하게 다시 예약하세요.",
+    "consultReservationTooltip": "시술 고민 중이라면? 먼저 상담부터!\n상품을 선택하지 않고 상담 예약으로 간편하게 진행해보세요."
+  },
+  "PostsPage": {
+    "heroTitle": "세상의 모든 예쁨을 기록하다\nSEYELOG — The Beauty Archive"
+  },
+  "RelatedPosts": {
+    "title": "관련 글"
+  },
+  "MediaContentBlock": {
+    "viewDetails": "자세히 보기",
+    "loginToView": "로그인하고 보기",
+    "mediaAlt": "미디어 콘텐츠 이미지",
+    "openSignInMenu": "로그인 메뉴 열기"
+  }
+}

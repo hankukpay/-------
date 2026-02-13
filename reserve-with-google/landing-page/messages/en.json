@@ -1,0 +1,242 @@
+{
+  "metadata": {
+    "title": "Medipass | Reserve with Google",
+    "description": "Book your appointments easily through Reserve with Google."
+  },
+  "home": {
+    "badge": "Google booking",
+    "title": "Find Korean hospitals and reserve with Google",
+    "description": "Pick a hospital in Korea and confirm your visit through Google",
+    "list_title": "Hospitals in Korea you can book on Google",
+    "list_description": "{count} hospital(s) in Korea support booking on Google.",
+    "cta": "Go to booking page",
+    "location": "Location",
+    "homepage": "Website",
+    "empty": "No hospitals yet. More will be added soon.",
+    "meta_title": "Find Korean hospitals and reserve with Google",
+    "meta_description": "Pick a hospital in Korea and confirm your visit through Google"
+  },
+  "contact_messenger": {
+    "title": "Contact the clinic via messenger",
+    "description": "Choose a messenger below to send your booking details. The message is copied automatically.",
+    "message_header": "Booking Inquiry",
+    "field_name": "Name",
+    "field_date": "Date",
+    "field_time": "Time",
+    "field_service": "Service",
+    "field_requests": "Requests",
+    "field_email": "Email",
+    "field_phone": "Phone",
+    "copied": "Message copied. Please paste it into the chat.",
+    "copy_failed_hint": "If copying fails, use ‘Show message’ below to copy manually.",
+    "show_message": "Show message",
+    "hide_message": "Hide message",
+    "copy": "Copy",
+    "hint_copied": "After you paste and send the message, tap Done.",
+    "none": "Continue without messenger",
+    "done": "Done"
+  },
+  "metadata_b": {
+    "title": "Medipass | Medipass booking",
+    "description": "Book your appointments easily through medipass."
+  },
+  "operating_hours": "Operating Hours",
+  "days": {
+    "monday": "Monday",
+    "tuesday": "Tuesday",
+    "wednesday": "Wednesday",
+    "thursday": "Thursday",
+    "friday": "Friday",
+    "saturday": "Saturday",
+    "sunday": "Sunday"
+  },
+  "agreements": {
+    "title": "Required Agreements",
+    "error_message": "Please agree to all required items.",
+    "privacy_consent": "[Required] Consent to Collection and Use of Personal Information",
+    "view_details": "View Details",
+    "age_consent": "[Required] The person making the reservation is 14 years of age or older.",
+    "foreign_messenger_consent": "[Required] Foreign visitors must send a chat message to the hospital in the next step for confirmation."
+  },
+  "booking_calendar": {
+    "date_selection": "Select Date",
+    "date_selection_error": "Please select a date."
+  },
+  "confirm_booking": {
+    "complete": "Complete",
+    "next": "Next",
+    "processing": "Processing..."
+  },
+  "input_booking_info": {
+    "title": "Booking Information",
+    "country_code_label": "Country Code",
+    "name_label": "Name",
+    "name_placeholder": "Full Name (as shown on passport)",
+    "birth_date_label": "Date of Birth",
+    "birth_date_placeholder": "Date of Birth (YYYYMMDD)",
+    "birth_date_year_label": "Select year",
+    "birth_date_month_label": "Select month",
+    "phone_label": "Phone",
+    "phone_placeholder": "Phone Number (without hyphens)",
+    "email_label": "Email",
+    "email_placeholder": "Email address (e.g., customer@example.com)",
+    "requests_label": "Requests",
+    "requests_placeholder": "Requests"
+  },
+  "time_selector": {
+    "time_selection": "Select Time",
+    "loading": "Loading...",
+    "no_available_time": "No available time slots.",
+    "select_date_first": "Please select a date first."
+  },
+  "verify_email": {
+    "title": "Email Verification",
+    "email_placeholder": "Email address (e.g., customer@example.com)",
+    "resend_cooldown": "Resend: {cooldown}s",
+    "send": "Send",
+    "resend": "Resend",
+    "verification_code_label": "Verification Code",
+    "verification_code_placeholder": "Verification Code",
+    "verify_cooldown": "Verify: {minutes}m {seconds}s",
+    "verify": "Verify",
+    "verified": "Verified",
+    "instruction": "A verification code will be sent to the email address you entered. Please enter a valid email address."
+  },
+  "verify_phone": {
+    "title": "Phone Verification",
+    "phone_placeholder": "Phone Number (without hyphens)",
+    "resend_cooldown": "Resend: {cooldown}s",
+    "send": "Send",
+    "resend": "Resend",
+    "verification_code_label": "Verification Code",
+    "verification_code_placeholder": "Verification Code",
+    "verify_cooldown": "Verify: {minutes}m {seconds}s",
+    "verify": "Verify",
+    "verified": "Verified",
+    "instruction": "A verification code will be sent to the phone number you entered. Please enter a valid phone number."
+  },
+  "site_footer": {
+    "connect_the_health": "Connect the Health",
+    "company_name": "Weavrcare Co., Ltd.",
+    "ceo_names": "CEO : Wookyun Kho, Eunsol Lee",
+    "business_registration_number": "Business Registration Number: 336-87-00652"
+  },
+  "booking_section": {
+    "verification_required": "Please complete verification.",
+    "appointment_failed": "Failed to make an appointment.",
+    "fill_all_required_fields": "Please fill in all required fields."
+  },
+  "booking_complete": {
+    "title": "Booking request submitted",
+    "description": "Your reservation will be confirmed after verification by the hospital. Booking details have been sent to your email address. Please check your inbox."
+  },
+  
+  "verify_auth_code": {
+    "error_code_not_found": "Code not found.",
+    "error_invalid_code": "Invalid code.",
+    "error_failed_to_verify": "Failed to verify auth code"
+  },
+  "make_appointment": {
+    "error_invalid_phone": "Invalid phone number",
+    "error_time_not_available": "Time is not available",
+    "error_failed_to_make_appointment": "Failed to make appointment",
+    "error_failed_to_send_confirmation_email": "Failed to send confirmation email",
+    "confirmation_email": {
+      "subject": "Booking Information",
+      "title": "Booking Information",
+      "merchant_info_section": "Hospital Information",
+      "merchant_name_label": "Hospital Name",
+      "phone_number_label": "Phone Number",
+      "email_label": "Email",
+      "homepage_label": "Homepage",
+      "booking_details_section": "Booking Details",
+      "date_label": "Date",
+      "time_label": "Time",
+      "booker_info_section": "Applicant Information",
+      "name_label": "Name",
+      "note_s1": "For booking changes",
+      "note_s2": " or ",
+      "note_s3": "cancellations",
+      "note_s4": ", please contact the clinic directly.",
+      "note_s5": "If you have any questions about your reservation or need a consultation, please contact customer service.",
+      "note_s6": "This email was sent regardless of your consent to receive it, in accordance with Article 20-2 of the Personal Information Protection Act, as it is a notification-only email.",
+      "company_name": "Weavrcare Co., Ltd."
+    }
+  },
+  "product_selector": {
+    "title": "Select Product",
+    "not_selected": "Not selected"
+  },
+  "auth_code_email": {
+    "email_subject": "Verification Code",
+    "error_resend_wait": "Please wait {seconds} seconds before requesting a new code.",
+    "error_failed_to_send": "Failed to send auth code",
+    "email_company_name": "주식회사 위버케어",
+    "title": "Verification Code",
+    "heading": "Please check your email for the verification code.",
+    "instruction": "Please enter the verification code below correctly.",
+    "auth_code_label": "Verification Code",
+    "validity_notice_prefix": "This verification code is valid for ",
+    "validity_notice_unit": " minutes",
+    "validity_notice_suffix": ".",
+    "request_new": "If the time has expired, please request a new verification code.",
+    "ignore_if_not_requested": "※ If you did not request this verification email, you can safely ignore it.",
+    "footer": "medipass | Connect the Health | Weavrcare Co., Ltd."
+  },
+  "booking_request_email": {
+    "title": "Booking Request Received",
+    "heading": "'s booking request has been received.",
+    "subheading": "The hospital will notify you again after confirming the reservation.",
+    "booking_info_title": "🕒 Your Requested Booking Information",
+    "merchant_name_label": "Hospital:",
+    "date_label": "Date:",
+    "time_label": "Time:",
+    "booker_name_label": "Name:",
+    "booker_email_label": "Email:",
+    "booker_contact_label": "Contact:",
+    "selected_product_label": "Selected service:",
+    "request_message_label": "Requests:",
+    "view_location_button": "View Hospital Location",
+    "quick_contact_title": "💬 Quick Contact",
+    "kakaotalk": "KakaoTalk",
+    "line": "LINE",
+    "wechat": "WeChat",
+    "whatsapp": "WhatsApp",
+    "message_from_merchant_title": "🏥 Message from the Hospital",
+    "message_from_merchant_content": "Thank you for your booking request. Availability may vary depending on the hospital's circumstances, so please be sure to check the confirmation email.",
+    "merchant_info_title": "Hospital Information & Inquiries",
+    "phone_label": "Phone:",
+    "email_label": "Email:",
+    "homepage_label": "Homepage:",
+    "footer": "medipass | Connect the Health | Weavrcare Co., Ltd."
+  },
+  "booking_confirmed_email": {
+    "title": "Booking Confirmed",
+    "heading": "'s booking has been confirmed.",
+    "subheading": "Please check the booking details below.",
+    "booking_details_title": "📅 Booking Details",
+    "merchant_name_label": "Hospital:",
+    "date_label": "Date:",
+    "time_label": "Time:",
+    "booker_name_label": "Name:",
+    "booker_email_label": "Email:",
+    "booker_contact_label": "Contact:",
+    "selected_product_label": "Selected service:",
+    "request_message_label": "Requests:",
+    "add_to_calendar_button": "Add to Calendar",
+    "view_location_button": "View Hospital Location",
+    "quick_contact_title": "💬 Quick Contact",
+    "message_from_merchant_content": "Your booking is confirmed. For any changes or cancellations, please contact the hospital directly. Before you visit, please double-check your appointment time and location.",
+    "kakaotalk": "KakaoTalk",
+    "line": "LINE",
+    "wechat": "WeChat",
+    "whatsapp": "WhatsApp",
+    "message_from_merchant_title": "🏥 Message from the Hospital",
+    "merchant_info_title": "Hospital Information & Inquiries",
+    "phone_label": "Phone:",
+    "email_label": "Email:",
+    "homepage_label": "Homepage:",
+    "cancellation_policy": "※ For changes or cancellations, please contact the hospital directly.",
+    "footer": "medipass | Connect the Health | Weavrcare Co., Ltd."
+  }
+}

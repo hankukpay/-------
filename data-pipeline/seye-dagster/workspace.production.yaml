@@ -1,0 +1,5 @@
+load_from:
+  - python_module:
+      module_name: seye_dagster
+      working_directory: /home/ubuntu/seye/data-pipeline/seye-dagster
+      executable_path: /home/ubuntu/seye/data-pipeline/seye-dagster/.venv/bin/python

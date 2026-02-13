@@ -1,0 +1,6 @@
+version: 2
+
+sources:
+  - name: fdw_seye_prod__external_data
+    tables:
+      - name: influencer_and_partners

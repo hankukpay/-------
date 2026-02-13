@@ -1,0 +1,1 @@
+ALTER TABLE "appointment" ADD COLUMN "email_request_id" varchar(256);

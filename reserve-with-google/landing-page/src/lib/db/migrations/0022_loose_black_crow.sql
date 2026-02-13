@@ -1,0 +1,1 @@
+ALTER TABLE "merchants" ALTER COLUMN "schedule_tag_id" DROP NOT NULL;

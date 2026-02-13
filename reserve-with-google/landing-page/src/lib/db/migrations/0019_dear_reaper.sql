@@ -1,0 +1,1 @@
+ALTER TABLE "merchants" ADD COLUMN "address_en" text;

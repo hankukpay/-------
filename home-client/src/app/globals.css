@@ -1,0 +1,35 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+td, th { /* table cells */
+    padding: 0;
+}
+
+@media (min-width: 1000px) {
+    .custom-scrollbar-light::-webkit-scrollbar {
+        background-color: #F7F7F7;
+        height: 20px;
+    }
+
+    .custom-scrollbar-light::-webkit-scrollbar-thumb {
+        background-color: #FF5C00;
+        border: 3px solid #F7F7F7;
+        background-clip: padding-box;
+    }
+}
+
+@media (min-width: 1000px) {
+    .custom-scrollbar-dark::-webkit-scrollbar {
+        background-color: #2D2D2D;
+        height: 20px;
+    }
+
+    .custom-scrollbar-dark::-webkit-scrollbar-thumb {
+        background-color: #FF5C00;
+        border: 3px solid #2D2D2D;
+        background-clip: padding-box;
+    }
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "merchants" ALTER COLUMN "schedule_id" DROP DEFAULT;

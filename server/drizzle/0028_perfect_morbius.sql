@@ -1,0 +1,1 @@
+DROP INDEX "doctor_profile_order_uindex";

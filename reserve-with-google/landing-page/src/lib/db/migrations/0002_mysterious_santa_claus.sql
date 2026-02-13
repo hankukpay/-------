@@ -1,0 +1,1 @@
+ALTER TABLE "merchants" ALTER COLUMN "palette_hospital_id" DROP DEFAULT;

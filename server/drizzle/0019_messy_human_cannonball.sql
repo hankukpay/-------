@@ -1,0 +1,1 @@
+ALTER TABLE "appointment" ADD COLUMN "birth_date" varchar(10);

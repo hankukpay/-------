@@ -1,0 +1,9 @@
+version: 2
+
+sources:
+  - name: dlt_gangnamunni
+    tables:
+      - name: consultations_resource
+        meta:
+          dagster:
+            asset_key: [ "gangnamunni","raw","consultations_resource" ]

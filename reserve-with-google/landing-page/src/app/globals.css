@@ -1,0 +1,8 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+@import "tailwindcss";
+
+@theme {
+    --breakpoint-lg: 800px;
+    --font-sans: "Pretendard", sans-serif;
+}

@@ -1,0 +1,295 @@
+{
+  "AppointmentFormBlock": {
+    "allEventsApply": "整个所选活动适用的期间",
+    "itemUnit": "个",
+    "availableProcedures": "可预约的施术",
+    "mandatoryAgreement": "必须同意",
+    "timeSelectionRequired": "请选择时间",
+    "partialEventsWarning": "⚠️ 只有部分所选事件适用于该期间",
+    "viewDetails": "查看详情",
+    "totalEstimatedPayment": "总估计金额",
+    "vatExcluded": "excl. vat",
+    "timeSelection": "选择时间",
+    "privacyConsentRequired": "[必须] 同意收集和使用个人信息",
+    "someEventsApply": "所选的项目中只有部分可适用于该期间，请检查上面的列表",
+    "browseProcedures": "浏览其他项目",
+    "requestDetails": "请求事项",
+    "complete": "完成",
+    "bookAppointment": "预约",
+    "ageConfirmationRequired": "[必须] 预约者必须满14岁以上",
+    "noEventsApplyWarning": "⚠️ 所选项目均不适用于该期间",
+    "selectedProcedure": "已选项目",
+    "mandatoryAgreementConsentRequired": "请同意所有必选项目",
+    "availableProceduresCount": "可预约的施术个数",
+    "currencyUnit": "韩元",
+    "reservationFull": "The selected time slot is fully booked. Please choose another time.",
+    "eventNoticeRequired": "【必须】活动价格及实行期间等细节随时可能改变。",
+    "sleepAnesthesiaRequired": "【必须】能否睡眠麻醉请一定事前确定！\n当天或提前一天想睡眠麻醉时，请一定与医院联系！",
+    "excludedProceduresNotice": "部分施术被排除",
+    "excludedProceduresDetail": "由于某些活动不适用，部分施术被排除。请查看下面的列表。",
+    "confirm": "确认",
+    "loadingCalendar": "正在加载可预约日期...",
+    "loadingTimeSlots": "正在加载可预约时间...",
+    "timeSlotsUnavailable": "所选日期暂无可预约时间。"
+  },
+  "AppointmentEditForm": {
+    "editAppointment": "更改预约",
+    "cancelAppointment": "取消预约",
+    "keepAppointment": "保留预约",
+    "appointmentEdited": "您已更改预约。",
+    "appointmentCancelled": "您已取消预约。",
+    "confirmCancellation": "您要取消预约吗？",
+    "appointmentEditedFailed": "更改预约失败。请通过电话或 KakaoTalk 联系我们。"
+  },
+  "UpcomingAppointment": {
+    "cancelAppointment": "取消预约",
+    "keepAppointment": "保留预约",
+    "appointmentCancelled": "您已取消预约。",
+    "confirmCancellation": "您要取消预约吗？",
+    "appointmentEditedFailed": "更改预约失败。请通过电话或 KakaoTalk 联系我们。",
+    "rescheduleAppointment": "重新安排预约",
+    "availableServices": "可预约服务",
+    "totalEstimatedPayment": "总估计金额",
+    "vatExcluded": "excl. vat",
+    "itemUnit": "个",
+    "currencyUnit": "韩元"
+  },
+  "AppointeeInfoBlock": {
+    "appointmentInfo": "预约信息",
+    "userName": "姓名",
+    "birthDate": "出生日期(YYYYMMDD)",
+    "requestDetails": "请求事项",
+    "emailPlaceholder": "电子邮件地址 (例如: doctor@doctor.com)",
+    "invalidEmail": "请输入正确的电子邮件地址。",
+    "invalidBirthDate": "请输入出生日期格式 (YYYYMMDD)。"
+  },
+  "CartItemListBlock": {
+    "addMoreProcedures": "添加其他施术",
+    "selectAll": "全选",
+    "selectItemsForReservation": "请选择预约项目",
+    "cartTitle": "购物车",
+    "emptyCartMessage": "您的购物车中没有施术",
+    "browseProcedures": "浏览施术",
+    "reserve": "预约",
+    "consultationRequired": "来院咨询后的费用信息",
+    "deleteSelected": "选择删除",
+    "noEventPeriod": "当前不是活动期间。",
+    "addToCartPrompt": "将所需施术添加到购物车",
+    "totalPrice": "总估计预算金额",
+    "vatExcluded": "excl. vat",
+    "procedureAdjustmentInfo": "为了适合顾客的施术，商品和容量可能会有所不同。",
+    "currencyUnit": "韩元",
+    "selectedItemCount": "选定施术数量",
+    "paymentReminder": "请来院后进行付款。",
+    "itemUnit": "个"
+  },
+  "HomeAppointmentBlock": {
+    "addProcedure": "添加施术",
+    "selectDateDescription": "选择施术日期",
+    "selectDate": "选择日期",
+    "easyBooking": "轻松快速预约",
+    "addProcedureDescription": "添加您想要的施术",
+    "confirmBookingDescription": "您的预约将立即确认",
+    "confirmBooking": "确认预约"
+  },
+  "HomeBestEvent": {
+    "bestEventTitle": "最佳活动",
+    "bestEventDescription": "查看人气施术活动",
+    "viewDetails": "更多详情"
+  },
+  "HomeEventBlock": {
+    "eventTitle": "活动",
+    "eventDescription": "查看最新活动"
+  },
+  "HomeLocationBlock": {
+    "clinicAddress": "首尔市瑞草区Aprosquare建筑物10楼",
+    "locationTitle": "前往世颜医院的路",
+    "locationDescription": "位于新论岘站7号出口和江南站10号出口步行5分钟处"
+  },
+  "HomeBanner": {
+    "clinicName": "世颜医院",
+    "viewDetails": "更多详情",
+    "bannerTitle": "世界上所有的美丽，",
+    "bannerDescription": "您的日常生活中存在哪种美？世界上存在着无数种美，每个人对美的看法不同，观点也各不相同。这就是为什么美的本质不能以一种方式定义。世颜医院尊重各种美丽，包含世界上所有的美丽，让每个人都能拥有他们想要的美。",
+    "eventLink": "查看活动"
+  },
+  "NavTop": {
+    "home": "首页",
+    "procedureGuide": "施术指南",
+    "event": "活动",
+    "introduction": "世颜医院",
+    "brandStory": "Brand Story",
+    "staff": "Medical Staff",
+    "blog": "博客",
+    "appointmentChange": "更改预约"
+  },
+  "IdentityVerificationModule": {
+    "emailPlaceholder": "电子邮件地址 (例如: doctor@doctor.com)",
+    "verificationCodeSent": "验证码已发送。",
+    "verificationCodeRequestFailed": "验证码发送失败，请稍后再试。",
+    "invalidEmail": "请输入正确的电子邮件地址。",
+    "identityVerification": "身份验证",
+    "invalidVerificationCode": "请输入正确的验证码。",
+    "verificationCode": "验证码",
+    "userName": "姓名",
+    "verificationCodeIncorrect": "验证码不正确。",
+    "alreadyVerified": "已完成验证。",
+    "verificationCodeConfirmed": "验证码已确认。",
+    "phoneNumberPlaceholder": "手机号码(除外-)",
+    "invalidPhoneNumber": "请输入正确的手机号码。",
+    "confirm": "确认",
+    "verificationInfo": "身份验证完成后，预订信息将发送到您输入的电子邮件地址。",
+    "verificationCodeAlreadySent": "验证码已发送。",
+    "verificationCodeMismatch": "验证码不正确。",
+    "verify": "验证"
+  },
+  "EventPopup": {
+    "close": "关闭",
+    "hideFor3Days": "隐藏3天"
+  },
+  "HomeCategoryBlock": {
+    "viewDetails": "详情",
+    "viewAllCategories": "查看所有分类",
+    "categoryDescription": "按人气施术顺序排列",
+    "categoryTitle": "分类"
+  },
+  "SearchedProductsBlock": {
+    "goBackButton": "返回",
+    "searchButton": "搜索",
+    "noResultsMessage": "未找到结果",
+    "searchSuggestion": "请搜索施术分类或施术名。",
+    "searchExample": "(例如，玻尿酸，美版超声刀)",
+    "searchResultsCount": "搜索结果 ({count})"
+  },
+  "CartToast": {
+    "goToCart": "前往购物车",
+    "addedProcedure": "已添加到购物车。"
+  },
+  "NavBottom": {
+    "businessRegistrationNumber": "事业者登录证号",
+    "representativeName": "Eun Sol Lee",
+    "companyAddress": "首尔瑞草区瑞草大路77街55号，10层",
+    "privacyOfficer": "个人信息管理负责人",
+    "companyName": "世颜医院",
+    "representative": "代表",
+    "email": "电子邮件",
+    "parkingInfo": "提供停车（诊疗时1小时免费）",
+    "afterCareNotice": "术后注意事项",
+    "phoneNumber": "电话",
+    "phoneNumberValue": "+82-0507-1345-5928",
+    "operatingHours": "营业时间：平日/夜间诊疗 10:30-21:00，周末 10:30-19:00（挂号截止：营业结束前1小时）"
+  },
+  "ProductsPage": {
+    "productCount": "施术商品 ({count})",
+    "relatedPostCTA": "查看更多",
+    "metadataTitle": "{name} 价格与副作用全解析！最安全、最有效的施术方法是什么？ | 世颜医院"
+  },
+  "TextAmount": {
+    "currencyUnit": "韩元",
+    "consultationRequired": "来院咨询后的费用信息",
+    "consultationNotice": "咨询后告知"
+  },
+  "AppointmentCompleted": {
+    "appointmentCompletedMessage01": "您的施术预约",
+    "emailSentConfirmation02": "已发送，请确认。",
+    "goToHome": "返回首页",
+    "emailSentConfirmation01": "预约信息已发送",
+    "appointmentCompletedMessage02": "已完成!"
+  },
+  "CartProductItem": {
+    "remove": "删除",
+    "postVisitCostNotice": "到院后费用说明",
+    "paymentCompleted": "支付完成"
+  },
+  "HotDealBlock": {
+    "hotDealTitle": "人气施术",
+    "hotDealDescription": "查看正在活动施术",
+    "addProcedure": "添加项目",
+    "vatExcluded": "excl. vat"
+  },
+  "SearchProductInputBlock": {
+    "searchPlaceholder": "请搜索想要的施术"
+  },
+  "HomeSearchBlock": {
+    "searchPlaceholder": "请搜索想要的施术"
+  },
+  "Calendar": {
+    "calendarTitle": "选择日期",
+    "calendarPrompt": "请选择日期。"
+  },
+  "SubCategory": {
+    "viewDetails": "更多详情"
+  },
+  "EventListBlock": {
+    "limitedTimeEvent": "限时活动"
+  },
+  "IntroductionPage": {
+    "introduceMedicalTeam": "Introducing the Medical\nTeam at Seye Clinic",
+    "gatheredForBeauty": "Gathered at Seye Clinic for\nAll the Beauty in the World",
+    "meetAllBeauty": "Discover All Kinds of \nBeauty at Seye Clinic"
+  },
+  "loginModule": {
+    "phoneAuth": "通过手机号码认证",
+    "verify": "认证",
+    "confirm": "确认",
+    "verificationCode": "认证码",
+    "phoneNumberPlaceholder": "手机号码（不含“-”）",
+    "invalidPhoneNumber": "请准确输入手机号码。",
+    "phoneInfoDescription": "使用预订时输入的手机信息，可以查看、修改、取消我的预订信息。",
+    "checkReservation": "查看预订",
+    "verificationCodeSent": "认证码已发送。",
+    "verificationCodeRequestFailed": "认证码发送失败，请稍后再试。",
+    "alreadyVerified": "已完成认证。",
+    "verificationCodeConfirmed": "认证码已确认。",
+    "verificationCodeIncorrect": "认证码不正确。"
+  },
+  "UserInfoModule": {
+    "userName": "",
+    "logout": "注销",
+    "logoutSuccess": "已注销。",
+    "confirmLogout": "确定要注销吗？",
+    "cancel": "取消",
+    "upcomingReservationNotice": "您有/个/即将到来的预订。"
+  },
+  "MyPage": {
+    "appointments": "预约确认"
+  },
+  "EditAppointmentPage": {
+    "rescheduleAppointment": "重新安排预约"
+  },
+  "EmptyUpcomingAppointmentsBlock": {
+    "noUpcomingAppointments": "没有预约记录。",
+    "goToEvents": "查看活动"
+  },
+  "BrandStoryPage": {
+    "story_0": "世界上所有的美丽，\n世颜医院",
+    "desc_0": "帮助您发现并实现您固有美丽的世颜医院。\n请到世颜医院经验真正的美丽吧。",
+    "story_1": "让您的美丽变特别的瞬间",
+    "desc_1": "与时尚感十足的专家和最新设备一起， 加上已通\n过验证的施术， 为您打造独一无二的耀眼之美。",
+    "story_2": "为您的每一步提供支持",
+    "desc_2": "世颜医院365天终年无休，运营到平日晚上9点，\n通过提前预约及当天预约，\n支持大家随时随地的能够经验美丽。",
+    "story_3": "成为世界上最美丽的空间",
+    "desc_3": "从初次见面开始地美丽经历， 在专属世颜医院的\n精致而高级的空间， 寻找您的美丽吧。"
+  },
+  "FloatingButtonModule": {
+    "contactLabel": "联系我们"
+  },
+  "FloatingReservationButtons": {
+    "visitReservationLabel": "👟 再次预约",
+    "consultReservationLabel": "🧚🏻‍️ 简便预约咨询",
+    "visitReservationTooltip": "需要重新预约之前的施术吗？\n可轻松重新预约已支付的施术。",
+    "consultReservationTooltip": "还在考虑施术吗？先预约咨询吧！\n无需选择产品即可轻松预约咨询。"
+  },
+  "PostsPage": {
+    "heroTitle": "记录世界上所有的美丽\nSEYELOG — The Beauty Archive"
+  },
+  "RelatedPosts": {
+    "title": "相关文章"
+  },
+  "MediaContentBlock": {
+    "viewDetails": "查看详情",
+    "loginToView": "登录后查看",
+    "mediaAlt": "媒体内容图片",
+    "openSignInMenu": "打开登录菜单"
+  }
+}

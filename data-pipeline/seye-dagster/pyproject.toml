@@ -1,0 +1,46 @@
+[project]
+name = "seye_dagster"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.9,<3.13"
+dependencies = [
+    "dagster>=1.10.10",
+    "dagster-embedded-elt>=0.26.10",
+    "facebook-business>=22.0.2",
+    "dlt[postgres,sqlalchemy]>=1.8.0",
+    "dagster-dbt>=0.26.10",
+    "psutil>=7.0.0",
+    "dagster-webserver>=1.10.10",
+    "dagster-postgres>=0.26.10",
+    "gspread>=6.2.0",
+    "pandas>=2.2.3",
+    "sqlalchemy>=2.0.38",
+    "psycopg2-binary>=2.9.10",
+    "dagster-sling>=0.26.10",
+    "mysqlclient>=2.2.7",
+    "pytest>=8.3.5",
+    "dagster-slack>=0.26.10",
+    "dagster-ssh>=0.26.10",
+    "dbt-duckdb>=1.9.6",
+    "dbt-core>=1.10.10",
+    "dbt-postgres>=1.9.1",
+    "phonenumbers>=9.0.16",
+]
+
+[project.optional-dependencies]
+dev = [
+    "dagster-webserver>=1.10.10",
+    "pytest>=8.3.5",
+]
+
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[tool.dagster]
+module_name = "seye_dagster.definitions"
+project_name = "seye_dagster"
+
+[tool.setuptools.packages.find]
+exclude=["seye_dagster_tests"]

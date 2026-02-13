@@ -1,0 +1,88 @@
+{
+  "vpc-provider:account=707393627504:filter.vpc-id=vpc-05945a91fc8d5010f:region=ap-northeast-2:returnAsymmetricSubnets=true": {
+    "vpcId": "vpc-05945a91fc8d5010f",
+    "vpcCidrBlock": "10.88.0.0/16",
+    "ownerAccountId": "707393627504",
+    "availabilityZones": [],
+    "subnetGroups": [
+      {
+        "name": "Private",
+        "type": "Private",
+        "subnets": [
+          {
+            "subnetId": "subnet-0b986f662c6f45d71",
+            "cidr": "10.88.8.0/24",
+            "availabilityZone": "ap-northeast-2a",
+            "routeTableId": "rtb-08b930914dc9c81e8"
+          },
+          {
+            "subnetId": "subnet-0811eca53def0abc1",
+            "cidr": "10.88.0.0/24",
+            "availabilityZone": "ap-northeast-2a",
+            "routeTableId": "rtb-08b930914dc9c81e8"
+          },
+          {
+            "subnetId": "subnet-06eb6e653008a4766",
+            "cidr": "10.88.1.0/24",
+            "availabilityZone": "ap-northeast-2b",
+            "routeTableId": "rtb-08b930914dc9c81e8"
+          },
+          {
+            "subnetId": "subnet-058dda2e8e2c9ad7e",
+            "cidr": "10.88.9.0/24",
+            "availabilityZone": "ap-northeast-2b",
+            "routeTableId": "rtb-08b930914dc9c81e8"
+          },
+          {
+            "subnetId": "subnet-06abc82b68848dd2f",
+            "cidr": "10.88.2.0/24",
+            "availabilityZone": "ap-northeast-2c",
+            "routeTableId": "rtb-08b930914dc9c81e8"
+          },
+          {
+            "subnetId": "subnet-036586b142b00db05",
+            "cidr": "10.88.10.0/24",
+            "availabilityZone": "ap-northeast-2c",
+            "routeTableId": "rtb-08b930914dc9c81e8"
+          }
+        ]
+      },
+      {
+        "name": "Public",
+        "type": "Public",
+        "subnets": [
+          {
+            "subnetId": "subnet-0498f921ec1333961",
+            "cidr": "10.88.4.0/24",
+            "availabilityZone": "ap-northeast-2a",
+            "routeTableId": "rtb-088faa3aac71be5db"
+          },
+          {
+            "subnetId": "subnet-0437fcd13afc11529",
+            "cidr": "10.88.5.0/24",
+            "availabilityZone": "ap-northeast-2b",
+            "routeTableId": "rtb-088faa3aac71be5db"
+          },
+          {
+            "subnetId": "subnet-0099c82ab5a7061c3",
+            "cidr": "10.88.6.0/24",
+            "availabilityZone": "ap-northeast-2c",
+            "routeTableId": "rtb-088faa3aac71be5db"
+          }
+        ]
+      }
+    ]
+  },
+  "security-group:account=707393627504:region=ap-northeast-2:securityGroupName=default:vpcId=vpc-05945a91fc8d5010f": {
+    "securityGroupId": "sg-07b6806f591a21a98",
+    "allowAllOutbound": false
+  },
+  "security-group:account=707393627504:region=ap-northeast-2:securityGroupName=seye-prod-default-egress-sg:vpcId=vpc-05945a91fc8d5010f": {
+    "securityGroupId": "sg-01555c82f5ed5661d",
+    "allowAllOutbound": false
+  },
+  "security-group:account=707393627504:region=ap-northeast-2:securityGroupName=seye-prod-peering-db-egress-sg:vpcId=vpc-05945a91fc8d5010f": {
+    "securityGroupId": "sg-060bfec9eb66193d7",
+    "allowAllOutbound": false
+  }
+}

@@ -1,0 +1,266 @@
+version: 2
+
+models:
+  - name: obt_palette__work_items_enriched_full
+    description: "Full work-item OBT (materialized) for analytics services. One row per work_item_sk (hospital_id + work_item_type + work_item_id) with encounter/patient/order/to-do/ticket fields."
+    columns:
+      - name: work_item_sk
+        description: "Surrogate key for the work item (hospital_id + work_item_type + work_item_id)."
+        tests:
+          - not_null
+          - unique
+      - name: hospital_id
+        description: "Hospital for the row."
+        tests:
+          - not_null
+      - name: work_item_type
+        description: "Work item type. Values: order, encounter_to_do, ticket_purchase, ticket_refund."
+      - name: work_item_id
+        description: "Stable identifier for the work item."
+      - name: order_id
+        description: "Order identifier (null for ticket work items; nullable when this is a to-do without an order)."
+      - name: encounter_to_do_id
+        description: "Encounter to-do identifier (null for ticket work items; nullable when this is an order without a to-do)."
+      - name: ticket_purchase_id
+        description: "Ticket purchase identifier (ticket_purchase rows: equals work_item_id; ticket_refund rows: the refunded purchase id; null otherwise)."
+      - name: ticket_use_id
+        description: "Ticket use identifier from dim_palette__orders.ticket_use_id (order rows only; null otherwise)."
+      - name: ticket_purchase_id_used
+        description: "Ticket purchase identifier referenced by the ticket use (order rows only; null otherwise)."
+      - name: ticket_use_round
+        description: "Ticket usage round within the purchase (order rows only; null otherwise)."
+      - name: ticket_purchase_count
+        description: "Ticket total count. Ticket purchase/refund rows: stg_palette__ticket_purchases.count; order rows: fct_palette__ticket_uses.ticket_purchase_count; null otherwise."
+      - name: ticket_refund_amount
+        description: "Ticket refund amount (positive) for ticket_refund rows; null otherwise."
+      - name: patient_id
+        description: "Patient identifier for the work item."
+      - name: encounter_id
+        description: "Encounter identifier for the work item."
+      - name: patient_name
+        description: "Patient name from dim_palette__patients."
+      - name: patient_tel_no
+        description: "Patient telNo from dim_palette__patients."
+      - name: patient_address
+        description: "Patient address from dim_palette__patients."
+      - name: patient_address_detail
+        description: "Patient address detail from dim_palette__patients."
+      - name: introducer_patient_id
+        description: "Introducer patient id from dim_palette__patients."
+      - name: introducer_patient_name
+        description: "Introducer patient name from dim_palette__patients."
+      - name: claim_type
+        description: "Encounter claimType from dim_palette__encounters."
+      - name: treatment_at
+        description: "Encounter treatment timestamp from dim_palette__encounters (nullable when not populated in source)."
+      - name: doctor_member_id
+        description: "Encounter attendDoctorId (hospital member id) from dim_palette__encounters."
+      - name: doctor_name
+        description: "Doctor name from dim_palette__encounters."
+      - name: purpose_of_visit_id
+        description: "Visit purpose identifier from dim_palette__encounters."
+      - name: visit_purpose_name
+        description: "Visit purpose name from dim_palette__visit_purposes."
+      - name: purpose_of_visit_detail
+        description: "Visit purpose detail list from dim_palette__encounters."
+      - name: is_first_visit
+        description: "신환/구환 여부 (true: 신환, false: 구환)."
+      - name: prepayment_usage_status
+        description: "Prepayment usage status from fct_palette__payments. Values: full, partial, unused."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['full', 'partial', 'unused']
+      - name: point_usage_status
+        description: "Point usage status from fct_palette__payments. Values: full, partial, unused."
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['full', 'partial', 'unused']
+      - name: chart_url
+        description: "Direct chart URL for the encounter in the app."
+      - name: code
+        description: "Order/ticket code (orders from dim_palette__orders; tickets from stg_palette__ticket_purchases/_refunds)."
+      - name: name_ko
+        description: "Order/ticket name (orders from dim_palette__orders; tickets from stg_palette__ticket_purchases/_refunds)."
+      - name: is_taxable
+        description: "Whether the work item is taxable (orders from dim_palette__orders; tickets from stg_palette__ticket_purchases/_refunds)."
+      - name: is_in_hospital
+        description: "Whether the order is in-hospital (true) vs outside (false); null for non-order work items."
+      - name: order_original_total_charge
+        description: "Original total charge (before discount). Orders: dim_palette__orders.original_total_charge; ticket_purchase: stg_palette__ticket_purchases.price; ticket_refund: null."
+      - name: order_total_charge
+        description: "Total charge (after discount). Orders: dim_palette__orders.total_charge; ticket_purchase: stg_palette__ticket_purchases.discount_price; ticket_refund: null."
+      - name: is_coupon_used
+        description: "Whether a coupon was used (order/ticket_purchase only; null for encounter_to_do and ticket_refund)."
+      - name: is_ticket_used
+        description: "Whether a ticket was used on the order (null when this work item is not an order)."
+      - name: memo
+        description: "Memo from encounter_to_dos (null for order-only rows)."
+      - name: start_at
+        description: "Start timestamp from encounter_to_dos (null for order-only rows)."
+      - name: end_at
+        description: "End timestamp from encounter_to_dos (null for order-only rows)."
+      - name: member_names_by_job_group
+        description: "Map of job_group_name to array of assigned member names (keys vary by hospital)."
+      - name: member_names_by_department
+        description: "Map of department_name to array of assigned member names (keys vary by hospital)."
+      - name: encounter_tag_fulls_by_top_level
+        description: "Map of encounter tag top_level to array of tag_full paths (keys vary by hospital)."
+      - name: patient_tag_fulls_by_top_level
+        description: "Map of patient tag top_level to array of tag_full paths (keys vary by hospital)."
+      - name: deleted_at
+        description: "Soft delete timestamp for the row (min across work item/encounter/patient deleted_at; null when active)."
+      - name: order_deleted_at
+        description: "Order/ticket soft delete timestamp (order deleted_at for order rows; ticket deleted_at for ticket_purchase/ticket_refund rows)."
+      - name: encounter_deleted_at
+        description: "Encounter soft delete timestamp."
+      - name: patient_deleted_at
+        description: "Patient soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark for the row (max across component inputs)."
+
+  - name: obt_palette__encounters_enriched_full
+    description: "Encounter-grain OBT (materialized) for analytics services. One row per encounter_sk (hospital_id + encounter_id) with patient/encounter/point/ticket summary fields."
+    columns:
+      - name: encounter_sk
+        description: "Surrogate key for the encounter row (hospital_id + encounter_id)."
+        tests:
+          - not_null
+          - unique
+      - name: hospital_id
+        description: "Hospital for the row."
+        tests:
+          - not_null
+      - name: encounter_id
+        description: "Encounter identifier."
+        tests:
+          - not_null
+      - name: patient_id
+        description: "Patient identifier for the encounter."
+      - name: chart_url
+        description: "Direct chart URL for the encounter in the app."
+      - name: treatment_at
+        description: "Encounter treatment timestamp (medicalTreatmentAt)."
+      - name: claim_type
+        description: "Encounter claimType. Values: CAR_INSURANCE, NHIS_INSURANCE, NONE."
+      - name: doctor_member_id
+        description: "Attend doctor (hospital member id)."
+      - name: doctor_name
+        description: "Doctor name."
+      - name: purpose_of_visit_id
+        description: "Visit purpose identifier."
+      - name: visit_purpose_name
+        description: "Visit purpose name."
+      - name: purpose_of_visit_detail
+        description: "Visit purpose detail list."
+      - name: is_first_visit
+        description: "신환/구환 여부 (true: 신환, false: 구환)."
+      - name: patient_name
+        description: "Patient name."
+      - name: patient_tel_no
+        description: "Patient telNo."
+      - name: patient_address
+        description: "Patient address."
+      - name: patient_address_detail
+        description: "Patient address detail."
+      - name: introducer_patient_id
+        description: "Introducer patient id."
+      - name: introducer_patient_name
+        description: "Introducer patient name."
+      - name: patient_tag_fulls_by_top_level_map
+        description: "Map of patient tag top_level to array of tag_full paths."
+      - name: encounter_tag_fulls_by_top_level_map
+        description: "Map of encounter tag top_level to array of tag_full paths."
+      - name: point_use_amount
+        description: "Sum(point) for point usage_type=USE by encounter."
+      - name: point_charge_amount
+        description: "Sum(price) for point usage_type=CHARGE by encounter."
+      - name: point_refund_amount
+        description: "Sum(price) for point usage_type=REFUND by encounter."
+      - name: ticket_purchase_amount
+        description: "Sum(discount_price) for ticket purchases by encounter."
+      - name: ticket_refund_amount
+        description: "Sum(refund_amount) for ticket refunds by encounter."
+      - name: deleted_at
+        description: "Soft delete timestamp for the row (min across encounter/patient deleted_at; null when active)."
+      - name: encounter_deleted_at
+        description: "Encounter soft delete timestamp."
+      - name: patient_deleted_at
+        description: "Patient soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark for the row (max across component inputs)."
+
+  - name: obt_palette__prepayments_enriched_full
+    description: "Prepayment-grain OBT (materialized) for analytics services. One row per prepayment_sk (hospital_id + prepayment_id) with patient fields and timeline-normalized prepayment amounts."
+    columns:
+      - name: prepayment_sk
+        description: "Surrogate key for the prepayment row (hospital_id + prepayment_id)."
+        tests:
+          - not_null
+          - unique
+      - name: hospital_id
+        description: "Hospital for the row."
+        tests:
+          - not_null
+      - name: prepayment_id
+        description: "Prepayment identifier (palette.public.prepayment.id)."
+        tests:
+          - not_null
+      - name: patient_id
+        description: "Patient identifier for the prepayment ledger row."
+        tests:
+          - not_null
+      - name: encounter_id
+        description: "Encounter identifier for the row (PAYMENT/REFUND only; null for DEPOSIT/WITHDRAW)."
+      - name: origin_id
+        description: "Origin prepayment identifier, when derived/overridden (current-valid rows have origin_id null)."
+      - name: chart_url
+        description: "Direct chart URL for the encounter in the app (null when encounter_id is null)."
+      - name: patient_tag_fulls_by_top_level
+        description: "List of structs for patient tags grouped by top_level."
+      - name: patient_tag_fulls_by_top_level_map
+        description: "Map of patient tag top_level to array of tag_full paths."
+      - name: patient_name
+        description: "Patient name."
+      - name: patient_tel_no
+        description: "Patient telNo."
+      - name: patient_address
+        description: "Patient address."
+      - name: patient_address_detail
+        description: "Patient address detail."
+      - name: introducer_patient_id
+        description: "Introducer patient id."
+      - name: introducer_patient_name
+        description: "Introducer patient name."
+      - name: payment_type
+        description: "Prepayment paymentType. Values: WITHDRAW, REFUND, DEPOSIT, PAYMENT."
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['WITHDRAW', 'REFUND', 'DEPOSIT', 'PAYMENT']
+      - name: payment_type_ko
+        description: "Korean label for payment_type (입금/사용/출금/환불)."
+      - name: amount
+        description: "Absolute amount for the ledger row (always positive)."
+      - name: paid_at
+        description: "Payment timestamp from source (DEPOSIT/WITHDRAW only)."
+      - name: treatment_at
+        description: "Encounter treatment timestamp (PAYMENT/REFUND only)."
+      - name: prepayment_timeline_at
+        description: "Timeline-normalized timestamp for prepayments (DEPOSIT/WITHDRAW: paid_at; PAYMENT/REFUND: treatment_at)."
+      - name: prepayment_in_amount
+        description: "Amount that increases prepayment balance (DEPOSIT/REFUND)."
+      - name: prepayment_out_amount
+        description: "Amount that decreases prepayment balance (PAYMENT/WITHDRAW)."
+      - name: prepayment_delta
+        description: "Signed delta applied to prepayment balance (DEPOSIT/REFUND: +amount; PAYMENT/WITHDRAW: -amount)."
+      - name: deleted_at
+        description: "Soft delete timestamp for the row (min across prepayment/patient deleted_at; null when active)."
+      - name: prepayment_deleted_at
+        description: "Prepayment soft delete timestamp."
+      - name: patient_deleted_at
+        description: "Patient soft delete timestamp."
+      - name: last_modified_at
+        description: "Incremental watermark for the row (max across component inputs)."

@@ -1,0 +1,81 @@
+name: Deploy Reserve With Google
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'reserve-with-google/landing-page/**'
+  workflow_dispatch:
+
+env:
+  ECR_REPOSITORY: reserve-with-google/landing-page
+  AWS_REGION: ap-northeast-2
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  build-and-push-image:
+    name: Build and Push to ECR
+    runs-on:
+      group: drpalette-runners
+      labels: 4-core-ubuntu-24.04-arm
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::707393627504:role/GithubRole__seye__main
+          role-session-name: git-action
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: reserve-with-google/landing-page
+          push: true
+          tags: ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+          build-args: |
+            NEXT_SERVER_ACTIONS_ENCRYPTION_KEY=${{ secrets.NEXT_SERVER_ACTIONS_ENCRYPTION_KEY }}
+
+      - name: Download task definition
+        run: |
+          aws ecs describe-task-definition --task-definition reserver-with-google --query taskDefinition | jq 'del(
+                  .compatibilities,
+                  .taskDefinitionArn,
+                  .requiresAttributes,
+                  .revision,
+                  .status,
+                  .registeredAt,
+                  .registeredBy
+              )' > task-definition.json
+
+      - name: Render Amazon ECS task definition
+        id: render-task-def
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: task-definition.json
+          container-name: landing-page
+          image: ${{ steps.login-ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+
+      - name: Deploy Amazon ECS task definition
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v2
+        with:
+          task-definition: ${{ steps.render-task-def.outputs.task-definition }}
+          service: reserve-with-google-landing-page
+          cluster: reserve-with-google-cluster
+          wait-for-service-stability: true

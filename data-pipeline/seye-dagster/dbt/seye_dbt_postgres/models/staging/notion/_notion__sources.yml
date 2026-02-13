@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: dlt_notion
+    tables:
+      - name: palette_contracts
+        meta:
+          dagster:
+            asset_key: ["dlt_notion_databases_palette_contracts"]
+      - name: palette_customers
+        meta:
+          dagster:
+            asset_key: ["dlt_notion_databases_palette_customers"]
+      - name: palette_cx_cs
+        meta:
+          dagster:
+            asset_key: ["dlt_notion_databases_palette_cx_cs"]
+      - name: palette_migration
+        meta:
+          dagster:
+            asset_key: ["dlt_notion_databases_palette_migration"]

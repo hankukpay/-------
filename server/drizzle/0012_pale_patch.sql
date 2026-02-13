@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX IF NOT EXISTS "product_calculated_price_code_sale_price_uindex" ON "product_calculated_price" USING btree ("code","sale_price");

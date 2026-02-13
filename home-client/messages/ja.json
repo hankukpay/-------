@@ -1,0 +1,295 @@
+{
+  "AppointmentFormBlock": {
+    "allEventsApply": "選択したイベントが全て適用される期間です。",
+    "itemUnit": "個",
+    "availableProcedures": "予約可能な施術",
+    "mandatoryAgreement": "必須同意",
+    "timeSelectionRequired": "時間を選択してください。",
+    "partialEventsWarning": "⚠️ 選択したイベントの一部のみが期間に適用されます。",
+    "viewDetails": "詳細を見る",
+    "totalEstimatedPayment": "総支払予定額",
+    "vatExcluded": "excl. vat",
+    "timeSelection": "時間選択",
+    "privacyConsentRequired": "[必須] 個人情報の収集及び利用についての同意",
+    "someEventsApply": "選択したイベントの一部のみ適用される期間です。上部のリストを確認してください。",
+    "browseProcedures": "他の施術を見る",
+    "requestDetails": "リクエスト",
+    "complete": "完了",
+    "bookAppointment": "予約する",
+    "ageConfirmationRequired": "[必須] 予約者は14歳以上です。",
+    "noEventsApplyWarning": "⚠️ 選択したイベントは期間に適用されません。",
+    "selectedProcedure": "選択された施術",
+    "mandatoryAgreementConsentRequired": "必須事項にすべて同意してください。",
+    "availableProceduresCount": "予約可能な施術数",
+    "currencyUnit": "ウォン",
+    "reservationFull": "The selected time slot is fully booked. Please choose another time.",
+    "eventNoticeRequired": "[必須] イベント価格や実施期間などの詳細は臨時で変更される可能性があります。",
+    "sleepAnesthesiaRequired": "[必須] 睡眠麻酔の有無は必ず事前に確認が必要です。\n当日または前日になって睡眠麻酔を希望される場合は、必ず病院にご連絡ください。",
+    "excludedProceduresNotice": "一部の施術が除外されました。",
+    "excludedProceduresDetail": "適用できないイベントがあるため、一部の施術が除外されました。以下のリストをご確認ください。",
+    "confirm": "確認",
+    "loadingCalendar": "予約可能な日付を読み込み中です...",
+    "loadingTimeSlots": "予約可能な時間を読み込み中です...",
+    "timeSlotsUnavailable": "選択した日には予約可能な時間がありません。"
+  },
+  "AppointmentEditForm": {
+    "editAppointment": "予約の変更",
+    "cancelAppointment": "予約のキャンセル",
+    "keepAppointment": "予約を維持",
+    "appointmentEdited": "予約を変更しました。",
+    "appointmentCancelled": "予約をキャンセルしました。",
+    "confirmCancellation": "予約をキャンセルしますか？",
+    "appointmentEditedFailed": "ご予約の変更に失敗しました。お電話またはカカオトークでお問い合わせください。"
+  },
+  "UpcomingAppointment": {
+    "cancelAppointment": "予約のキャンセル",
+    "keepAppointment": "予約を維持",
+    "appointmentCancelled": "予約をキャンセルしました。",
+    "confirmCancellation": "予約をキャンセルしますか？",
+    "appointmentEditedFailed": "ご予約の変更に失敗しました。お電話またはカカオトークでお問い合わせください。",
+    "rescheduleAppointment": "予約の変更",
+    "availableServices": "予約可能な施術",
+    "totalEstimatedPayment": "総支払予定額",
+    "vatExcluded": "excl. vat",
+    "itemUnit": "個",
+    "currencyUnit": "ウォン"
+  },
+  "AppointeeInfoBlock": {
+    "appointmentInfo": "予約情報",
+    "userName": "名前",
+    "birthDate": "生年月日(YYYYMMDD)",
+    "requestDetails": "リクエスト",
+    "emailPlaceholder": "メールアドレス (例: doctor@doctor.com)",
+    "invalidEmail": "メールアドレスを正確に入力してください。",
+    "invalidBirthDate": "8桁の形式(YYYYMMDD)で入力してください。"
+  },
+  "CartItemListBlock": {
+    "addMoreProcedures": "他の施術を追加",
+    "selectAll": "全選択",
+    "selectItemsForReservation": "予約する商品を選択してください。",
+    "cartTitle": "カート",
+    "emptyCartMessage": "カートに商品がありません",
+    "browseProcedures": "施術を見る",
+    "reserve": "予約",
+    "consultationRequired": "ご来院カウンセリング後の料金案内",
+    "deleteSelected": "選択削除",
+    "noEventPeriod": "現在はイベント期間ではありません。",
+    "addToCartPrompt": "カートに商品を追加してみてください。",
+    "totalPrice": "総支払予定額",
+    "vatExcluded": "excl. vat",
+    "procedureAdjustmentInfo": "お客様に合わせて商品や容量が変更されることがあります。",
+    "currencyUnit": "ウォン",
+    "selectedItemCount": "選択された商品の数",
+    "paymentReminder": "支払いは来院後に行ってください。",
+    "itemUnit": "個"
+  },
+  "HomeAppointmentBlock": {
+    "addProcedure": "施術を追加",
+    "selectDateDescription": "施術日を選んでください",
+    "selectDate": "日付を選択",
+    "easyBooking": "簡単かつ迅速に予約",
+    "addProcedureDescription": "希望の施術を追加してください",
+    "confirmBookingDescription": "すぐに施術の予約が確定します",
+    "confirmBooking": "予約を確定"
+  },
+  "HomeBestEvent": {
+    "bestEventTitle": "ベストイベント",
+    "bestEventDescription": "人気の施術イベントをチェックしてください。",
+    "viewDetails": "詳細"
+  },
+  "HomeEventBlock": {
+    "eventTitle": "イベント",
+    "eventDescription": "最新のイベントをチェックしてください"
+  },
+  "HomeLocationBlock": {
+    "clinicAddress": "ソウル特別市瑞草区エイプロスクエア10階",
+    "locationTitle": "セイェクリニックへの行き方",
+    "locationDescription": "シンノンヒョン駅7番出口、カンナム駅10番出口から徒歩5分です。"
+  },
+  "HomeBanner": {
+    "clinicName": "セイェクリニック",
+    "viewDetails": "詳細",
+    "bannerTitle": "世界のすべての美しさ、",
+    "bannerDescription": "皆さんの日常にはどんな美しさがありますか？ 世界には無数の美しさが存在します。 それぞれが考える美しさも多様で、その美しさを見る視点も異なります。 そのため、美しさの本質を一つに定義することはできません。 セイェクリニックは多様な美しさを尊重し、それぞれが望む美しさを全ての人が持てるように、世界のすべての美しさを含んでいます。",
+    "eventLink": "イベントを見る"
+  },
+  "NavTop": {
+    "home": "ホーム",
+    "procedureGuide": "施術案内",
+    "event": "イベント",
+    "introduction": "セイェ紹介",
+    "brandStory": "Brand Story",
+    "staff": "Medical Staff",
+    "blog": "ブログ",
+    "appointmentChange": "予約変更"
+  },
+  "IdentityVerificationModule": {
+    "emailPlaceholder": "メールアドレス (例: doctor@doctor.com)",
+    "verificationCodeSent": "認証コードが送信されました。",
+    "verificationCodeRequestFailed": "認証コードの送信に失敗しました。しばらくしてからもう一度お試しください。",
+    "invalidEmail": "メールアドレスを正確に入力してください。",
+    "identityVerification": "本人確認",
+    "invalidVerificationCode": "正しい認証コードを入力してください。",
+    "verificationCode": "認証コード",
+    "userName": "名前",
+    "verificationCodeIncorrect": "認証コードが正しくありません。",
+    "alreadyVerified": "既に認証が完了しています。",
+    "verificationCodeConfirmed": "認証コードが確認されました。",
+    "phoneNumberPlaceholder": "携帯番号（-除外）",
+    "invalidPhoneNumber": "携帯番号を正確に入力してください。",
+    "confirm": "確認",
+    "verificationInfo": "本人確認完了後に入力したメールアドレスに予約情報が送信されます。",
+    "verificationCodeAlreadySent": "認証コードは既に送信されています。",
+    "verificationCodeMismatch": "認証コードが一致しません。",
+    "verify": "認証"
+  },
+  "EventPopup": {
+    "close": "閉じる",
+    "hideFor3Days": "3日間非表示"
+  },
+  "HomeCategoryBlock": {
+    "viewDetails": "詳細",
+    "viewAllCategories": "すべてのカテゴリーを見る",
+    "categoryDescription": "人気の施術を順に表示しています。",
+    "categoryTitle": "カテゴリ"
+  },
+  "SearchedProductsBlock": {
+    "goBackButton": "戻る",
+    "searchButton": "検索",
+    "noResultsMessage": "検索結果がありません",
+    "searchSuggestion": "施術カテゴリまたは施術名で検索してください。",
+    "searchExample": "(例: フィラー, ウルセラ)",
+    "searchResultsCount": "検索結果 ({count}件)"
+  },
+  "CartToast": {
+    "goToCart": "カートに移動",
+    "addedProcedure": "施術をカートに追加しました。"
+  },
+  "NavBottom": {
+    "businessRegistrationNumber": "事業者登録番号",
+    "representativeName": "Eun Sol Lee",
+    "companyAddress": "ソウル特別市瑞草区瑞草大路77道55、10階",
+    "privacyOfficer": "プライバシー責任者",
+    "companyName": "セイェクリニック",
+    "representative": "代表",
+    "email": "メール",
+    "parkingInfo": "駐車場完備（施術時1時間無料）",
+    "afterCareNotice": "施術後の注意事項",
+    "phoneNumber": "電話番号",
+    "phoneNumberValue": "+82-0507-1345-5928",
+    "operatingHours": "営業時間：平日/夜間診療 10:30～21:00、週末 10:30～19:00（受付締切：診療終了1時間前）"
+  },
+  "ProductsPage": {
+    "productCount": "施術商品 ({count}件)",
+    "relatedPostCTA": "もっと見る",
+    "metadataTitle": "{name} 価格・副作用を徹底分析！最も安全で効果的な方法は？ | Seye クリニック"
+  },
+  "TextAmount": {
+    "currencyUnit": "ウォン",
+    "consultationRequired": "来院相談後の料金案内",
+    "consultationNotice": "カウンセリング後にご案内"
+  },
+  "AppointmentCompleted": {
+    "appointmentCompletedMessage01": "の施術予約が",
+    "emailSentConfirmation02": "入力したメールアドレスに送信されました。",
+    "goToHome": "ホームに戻る",
+    "emailSentConfirmation01": "予約情報が",
+    "appointmentCompletedMessage02": "完了しました！"
+  },
+  "CartProductItem": {
+    "remove": "削除",
+    "postVisitCostNotice": "来院後の費用案内",
+    "paymentCompleted": "決済完了"
+  },
+  "HotDealBlock": {
+    "hotDealTitle": "人気施術",
+    "hotDealDescription": "イベント中の施術をチェックしてください",
+    "addProcedure": "施術を追加",
+    "vatExcluded": "excl. vat"
+  },
+  "SearchProductInputBlock": {
+    "searchPlaceholder": "希望の施術を検索してみてください"
+  },
+  "HomeSearchBlock": {
+    "searchPlaceholder": "希望の施術を検索してみてください"
+  },
+  "Calendar": {
+    "calendarTitle": "日付選択",
+    "calendarPrompt": "日付を選択してください。"
+  },
+  "SubCategory": {
+    "viewDetails": "詳細"
+  },
+  "EventListBlock": {
+    "limitedTimeEvent": "期間限定イベント"
+  },
+  "IntroductionPage": {
+    "introduceMedicalTeam": "Introducing the Medical\nTeam at Seye Clinic",
+    "gatheredForBeauty": "Gathered at Seye Clinic for\nAll the Beauty in the World",
+    "meetAllBeauty": "Discover All Kinds of \nBeauty at Seye Clinic"
+  },
+  "loginModule": {
+    "phoneAuth": "携帯番号で認証する",
+    "verify": "認証",
+    "confirm": "確認",
+    "verificationCode": "認証番号",
+    "phoneNumberPlaceholder": "携帯番号（ハイフンなし）",
+    "invalidPhoneNumber": "携帯番号を正確に入力してください。",
+    "phoneInfoDescription": "予約時に入力した携帯情報で、自分の予約情報を確認、変更、キャンセルできます。",
+    "checkReservation": "予約確認",
+    "verificationCodeSent": "認証番号が送信されました。",
+    "verificationCodeRequestFailed": "認証番号の送信に失敗しました。しばらくしてからもう一度お試しください。",
+    "alreadyVerified": "既に認証が完了しています。",
+    "verificationCodeConfirmed": "認証番号が確認されました。",
+    "verificationCodeIncorrect": "認証番号が正しくありません。"
+  },
+  "UserInfoModule": {
+    "userName": "さん",
+    "logout": "ログアウト",
+    "logoutSuccess": "ログアウトしました。",
+    "confirmLogout": "本当にログアウトしますか？",
+    "cancel": "キャンセル",
+    "upcomingReservationNotice": "近日中に予約が/件/あります。"
+  },
+  "MyPage": {
+    "appointments": "予約確認"
+  },
+  "EditAppointmentPage": {
+    "rescheduleAppointment": "予約日程変更"
+  },
+  "EmptyUpcomingAppointmentsBlock": {
+    "noUpcomingAppointments": "予約履歴がありません。",
+    "goToEvents": "イベントを見る"
+  },
+  "BrandStoryPage": {
+    "story_0": "See Your Beauty,\nSeye Clinic",
+    "desc_0": "あなただけの美しさを発見し、 実現を助けるSeyeクリニックです\n真の美しさをSeyeクリニックで体験してください。",
+    "story_1": "あなたの美しさが特別になる瞬間",
+    "desc_1": "トレンディな感覚を持つ専門家と最新装備で、\n検証済みの施術であなたの美しさ\nさらに輝くように頑張ります。",
+    "story_2": "あなたの歩みのためのすべての時間",
+    "desc_2": "Seyeクリニック365日年中無休で平日は夜9時まで 運営し、\n事前および当日の予約を通じていつでもどこ\nでも 美しさを体験できるようサポートします。",
+    "story_3": "世界で最もきれいな空間",
+    "desc_3": "初出会いから始まる美しさの経験、\nスタイリッシュなSeyeクリニックの空間で\nあなたの美しさを見つけてください。"
+  },
+  "FloatingButtonModule": {
+    "contactLabel": "お問い合わせ"
+  },
+  "FloatingReservationButtons": {
+    "visitReservationLabel": "👟 再来院予約",
+    "consultReservationLabel": "🧚🏻‍️ 簡単相談予約",
+    "visitReservationTooltip": "以前の施術を再予約しますか？\n既にお支払い済みの施術を簡単に再予約できます。",
+    "consultReservationTooltip": "施術をお悩み中ですか？まずは相談から！\n商品を選択せずに相談予約を簡単に行えます。"
+  },
+  "PostsPage": {
+    "heroTitle": "世界のすべての美しさを記録する\nSEYELOG — The Beauty Archive"
+  },
+  "RelatedPosts": {
+    "title": "関連記事"
+  },
+  "MediaContentBlock": {
+    "viewDetails": "詳細を見る",
+    "loginToView": "ログインして見る",
+    "mediaAlt": "メディアコンテンツ画像",
+    "openSignInMenu": "サインインメニューを開く"
+  }
+}

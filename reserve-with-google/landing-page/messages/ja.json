@@ -1,0 +1,242 @@
+{
+  "metadata": {
+    "title": "Medipass | Googleで予約",
+    "description": "Googleで簡単に予約してください。"
+  },
+  "home": {
+    "badge": "Google 予約",
+    "title": "Googleで予約できる韓国の病院を探す",
+    "description": "韓国の病院を選んで、Google経由で予約を確定",
+    "list_title": "Googleで予約できる韓国の病院一覧",
+    "list_description": "現在、韓国でGoogle予約に対応している病院は {count} 件です。",
+    "cta": "予約ページへ",
+    "location": "所在地",
+    "homepage": "公式サイト",
+    "empty": "現在表示できる医療機関はありません。順次追加予定です。",
+    "meta_title": "Googleで予約できる韓国の病院を探す",
+    "meta_description": "韓国の病院を選んで、Google経由で予約を確定"
+  },
+  "contact_messenger": {
+    "title": "メッセンジャーで病院に連絡",
+    "description": "以下のメッセンジャーを選んで予約情報を送信してください。メッセージは自動的にコピーされます。",
+    "message_header": "予約に関する問い合わせ",
+    "field_name": "名前",
+    "field_date": "日付",
+    "field_time": "時間",
+    "field_service": "サービス",
+    "field_requests": "要望",
+    "field_email": "メール",
+    "field_phone": "電話",
+    "copied": "メッセージをコピーしました。チャットに貼り付けてください。",
+    "copy_failed_hint": "コピーできない場合は下の「メッセージを見る」から手動でコピーしてください。",
+    "show_message": "メッセージを見る",
+    "hide_message": "メッセージを隠す",
+    "copy": "コピー",
+    "hint_copied": "貼り付けて送信したら、［完了］をタップしてください。",
+    "none": "メッセンジャーなしで進む",
+    "done": "完了"
+  },
+  "metadata_b": {
+    "title": "Medipass | Medipass 予約",
+    "description": "medipassで簡単に予約してください。"
+  },
+  "operating_hours": "営業時間",
+  "days": {
+    "monday": "月曜日",
+    "tuesday": "火曜日",
+    "wednesday": "水曜日",
+    "thursday": "木曜日",
+    "friday": "金曜日",
+    "saturday": "土曜日",
+    "sunday": "日曜日"
+  },
+  "agreements": {
+    "title": "必須同意",
+    "error_message": "必須事項にすべて同意してください。",
+    "privacy_consent": "[必須] 個人情報の収集および利用への同意",
+    "view_details": "詳細を見る",
+    "age_consent": "[必須] 予約者が満14歳以上です。",
+    "foreign_messenger_consent": "【必須】外国人の方は、予約確定のため次のステップで病院へのチャットメッセージの送信が必要です。"
+  },
+  "booking_calendar": {
+    "date_selection": "日付選択",
+    "date_selection_error": "日付を選択してください。"
+  },
+  "confirm_booking": {
+    "complete": "完了",
+    "next": "次へ",
+    "processing": "処理中..."
+  },
+  "input_booking_info": {
+    "title": "予約情報",
+    "country_code_label": "国番号",
+    "name_label": "お名前",
+    "name_placeholder": "氏名（パスポート記載のとおり）",
+    "birth_date_label": "生年月日",
+    "birth_date_placeholder": "生年月日(YYYYMMDD)",
+    "birth_date_year_label": "年を選択",
+    "birth_date_month_label": "月を選択",
+    "phone_label": "電話番号",
+    "phone_placeholder": "携帯電話番号(-なし)",
+    "email_label": "メール",
+    "email_placeholder": "メールアドレス (例: customer@example.com)",
+    "requests_label": "要望事項",
+    "requests_placeholder": "要望事項"
+  },
+  "time_selector": {
+    "time_selection": "時間選択",
+    "loading": "読み込み中...",
+    "no_available_time": "選択可能な時間がありません。",
+    "select_date_first": "まず日付を選択してください。"
+  },
+  "verify_email": {
+    "title": "本人確認",
+    "email_placeholder": "メールアドレス (例: customer@example.com)",
+    "resend_cooldown": "再送信: {cooldown}s",
+    "send": "認証",
+    "resend": "再送信",
+    "verification_code_label": "認証コード",
+    "verification_code_placeholder": "認証コード",
+    "verify_cooldown": "認証: {minutes}m {seconds}s",
+    "verify": "確認",
+    "verified": "完了",
+    "instruction": "入力されたメールアドレスに認証コードが送信されます。有効なメールアドレスを入力してください。"
+  },
+  "verify_phone": {
+    "title": "電話番号認証",
+    "phone_placeholder": "携帯電話番号(-なし)",
+    "resend_cooldown": "再送信: {cooldown}s",
+    "send": "認証",
+    "resend": "再送信",
+    "verification_code_label": "認証コード",
+    "verification_code_placeholder": "認証コード",
+    "verify_cooldown": "認証: {minutes}m {seconds}s",
+    "verify": "確認",
+    "verified": "完了",
+    "instruction": "入力された電話番号に認証コードが送信されます。有効な電話番号を入力してください。"
+  },
+  "site_footer": {
+    "connect_the_health": "Connect the Health",
+    "company_name": "Weavrcare Co., Ltd.",
+    "ceo_names": "CEO : Wookyun Kho, Eunsol Lee",
+    "business_registration_number": "事業者登録番号：336-87-00652"
+  },
+  "booking_section": {
+    "verification_required": "認証を完了してください。",
+    "appointment_failed": "予約に失敗しました。",
+    "fill_all_required_fields": "必須項目をすべて入力してください。"
+  },
+  "booking_complete": {
+    "title": "予約をリクエストしました",
+    "description": "病院での確認後、予約が確定されます。入力されたメールアドレスに予約情報が送信されましたので、ご確認ください。"
+  },
+  
+  "verify_auth_code": {
+    "error_code_not_found": "コードが見つかりません。",
+    "error_invalid_code": "無効なコードです。",
+    "error_failed_to_verify": "認証コードの確認に失敗しました"
+  },
+  "make_appointment": {
+    "error_invalid_phone": "無効な電話番号です",
+    "error_time_not_available": "予約不可能な時間です",
+    "error_failed_to_make_appointment": "予約に失敗しました",
+    "error_failed_to_send_confirmation_email": "確認メールの送信に失敗しました",
+    "confirmation_email": {
+      "subject": "予約のご案内",
+      "title": "予約のご案内",
+      "merchant_info_section": "病院情報",
+      "merchant_name_label": "病院名",
+      "phone_number_label": "電話番号",
+      "email_label": "メールアドレス",
+      "homepage_label": "ホームページ",
+      "booking_details_section": "予約内容",
+      "date_label": "日付",
+      "time_label": "時間",
+      "booker_info_section": "申込者情報",
+      "name_label": "お名前",
+      "note_s1": "予約の変更",
+      "note_s2": "または",
+      "note_s3": "キャンセル",
+      "note_s4": "は、クリニックに直接ご連絡ください。",
+      "note_s5": "ご予約に関するご質問やご相談が必要な場合は、カスタマーセンターまでお問い合わせください。",
+      "note_s6": "このメールは、個人情報保護法第20条の2に基づき、受信同意の有無にかかわらず送信された発信専用メールです。",
+      "company_name": "Weavrcare Co., Ltd."
+    }
+  },
+  "product_selector": {
+    "title": "商品選択",
+    "not_selected": "未選択"
+  },
+  "auth_code_email": {
+    "email_subject": "認証コード",
+    "error_resend_wait": "{seconds}秒後にもう一度お試しください。",
+    "error_failed_to_send": "認証コードの送信に失敗しました",
+    "email_company_name": "주식회사 위버케어",
+    "title": "認証コードのご案内",
+    "heading": "メールの認証コードを確認してください。",
+    "instruction": "以下の認証コードを正確に入力してください。",
+    "auth_code_label": "認証コード",
+    "validity_notice_prefix": "この認証コードは",
+    "validity_notice_unit": "分間",
+    "validity_notice_suffix": "有効です。",
+    "request_new": "時間が経過した場合は、認証コードを再発行してください。",
+    "ignore_if_not_requested": "※ この認証メールに心当たりがない場合は、無視していただいて構いません。",
+    "footer": "medipass | Connect the Health | 株式会社Weavrcare"
+  },
+  "booking_request_email": {
+    "title": "予約リクエスト受付のご案内",
+    "heading": "様の予約リクエストが受付されました。",
+    "subheading": "病院で確認後、予約確定の可否を再度お知らせいたします。",
+    "booking_info_title": "🕒 リクエストされた予約情報",
+    "merchant_name_label": "病院:",
+    "date_label": "日付:",
+    "time_label": "時間:",
+    "booker_name_label": "お名前:",
+    "booker_email_label": "メール:",
+    "booker_contact_label": "連絡先:",
+    "selected_product_label": "選択したサービス:",
+    "request_message_label": "ご要望:",
+    "view_location_button": "病院の場所を見る",
+    "quick_contact_title": "💬 お問い合わせ",
+    "kakaotalk": "カカオトーク",
+    "line": "LINE",
+    "wechat": "WeChat",
+    "whatsapp": "ワッツアップ",
+    "message_from_merchant_title": "🏥 病院からのメッセージ",
+    "message_from_merchant_content": "ご予約のリクエストありがとうございます。病院の都合により予約の可否が変更される場合がございますので、必ず確定メールをご確認ください。",
+    "merchant_info_title": "病院情報とお問い合わせ",
+    "phone_label": "電話:",
+    "email_label": "メール:",
+    "homepage_label": "ホームページ:",
+    "footer": "medipass | Connect the Health | 株式会社Weavrcare"
+  },
+  "booking_confirmed_email": {
+    "title": "予約確定のご案内",
+    "heading": "様のご予約が確定しました。",
+    "subheading": "以下の予約詳細をご確認ください。",
+    "booking_details_title": "📅 予約詳細",
+    "merchant_name_label": "病院:",
+    "date_label": "日付:",
+    "time_label": "時間:",
+    "booker_name_label": "お名前:",
+    "booker_email_label": "メール:",
+    "booker_contact_label": "連絡先:",
+    "selected_product_label": "選択したサービス:",
+    "request_message_label": "ご要望:",
+    "add_to_calendar_button": "カレンダーに追加",
+    "view_location_button": "病院の場所を見る",
+    "quick_contact_title": "💬 すぐに連絡",
+    "message_from_merchant_content": "ご予約が確定しました。変更やキャンセルが必要な場合は、病院まで直接ご連絡ください。ご来院前に予約時間と場所をご確認ください。",
+    "kakaotalk": "カカオトーク",
+    "line": "LINE",
+    "wechat": "WeChat",
+    "whatsapp": "WhatsApp",
+    "message_from_merchant_title": "🏥 病院からのメッセージ",
+    "merchant_info_title": "病院情報・お問い合わせ",
+    "phone_label": "電話:",
+    "email_label": "メール:",
+    "homepage_label": "ホームページ:",
+    "cancellation_policy": "※ 変更やキャンセルは病院まで直接ご連絡ください。",
+    "footer": "medipass | Connect the Health | 株式会社Weavrcare"
+  }
+}

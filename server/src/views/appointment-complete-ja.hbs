@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="supported-color-schemes" content="light dark">
+  <title>
+    {{#if (eq status "create")}}
+      予約確認
+    {{else if (eq status "update")}}
+      予約変更確認
+    {{else if (eq status "cancel")}}
+      予約キャンセル確認
+    {{/if}}
+  </title>
+  <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
+  <style>
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background-color: #ffffff; /* デフォルトの背景は白 */
+      color: #000000; /* デフォルトのテキストカラー */
+    }
+
+    @media (prefers-color-scheme: dark) {
+      body {
+        background-color: #ffffff !important; /* ダークモードでも背景を白に保つ */
+        color: #000000 !important; /* テキストは黒のままにする */
+      }
+    }
+    li::marker {
+      color: #FF5C00;
+    }
+    strong{
+      font-weight: normal;
+      color: #FF5C00;
+    }
+  </style>
+</head>
+<body style="background-color: #FFFFFF !important; color-scheme: light; forced-color-adjust: none;">
+<table border-collapse="0" border-spacing="0" background-color="#FFFFFF"
+       style="border:none; width:100%;">
+  <tr>
+    <td align="center">
+      <table border-collapse="0" border-spacing="0"
+             style="padding:24px; background-color:#FFFFFF; border:none; width:600px;">
+        <tr>
+          <td style="padding:0;">
+            <table border-collapse="0" border-spacing="0" style="border:none; width:100%;">
+              <tr>
+                <td style="padding: 0;">
+                  <a href="https://seyeclinic.com">
+                    <img
+                      src="https://assets.seyeclinic.com/email-banner.png"
+                      alt="img" style="width:100%; padding:0" />
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:35px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="padding:0;">
+                  <a href="https://seyeclinic.com">
+                    <img
+                      src="https://assets.seyeclinic.com/seye_logo.png"
+                      alt="img" style="width:89px; padding:0" />
+                  </a>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-weight:700; font-size:24px; line-height:30px; color:#000000; padding:0;">
+                  {{#if (eq status "create")}}
+                    セイクリニックの予約案内です。
+                  {{else if (eq status "update")}}
+                    セイクリニックの予約が変更されました。
+                  {{else if (eq status "cancel")}}
+                    セイクリニックの予約がキャンセルされました。
+                  {{/if}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="border-top:1px solid #000000; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="padding:0;">
+                  <table border-collapse="0" border-spacing="0" style="border:none">
+                    <tr style="padding:0;">
+                      <td style="background-color:#000000;  padding:4px 10px;">
+                        <span style="color:#FFFFFF; font-weight:500; font-size:14px; line-height:22px;">申込者情報</span>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; padding:0; color:#888888; font-weight:500;">
+                  名前
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{name}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500; padding:0;">
+                  電話番号
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{mobile}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500; padding:0;">
+                  メールアドレス
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{email}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="padding:0;">
+                  <table border-collapse="0" border-spacing="0" style="border:none">
+                    <tr>
+                      <td style="background-color:#000000; padding:4px 10px;">
+                        <span style="color:#FFFFFF; font-weight:500; font-size:14px; line-height:22px;">
+                          {{#if (eq status "create")}}
+                            予約内容
+                          {{else if (eq status "update")}}
+                            変更後の予約内容
+                          {{else if (eq status "cancel")}}
+                            キャンセルされた予約内容
+                          {{/if}}
+                        </span>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500; padding:0;">
+                  日付
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{date}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500; padding:0;">
+                  時間
+                </td>
+              </tr>
+              <tr>
+                <td style="height:4px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                  {{time}}
+                </td>
+              </tr>
+              <tr>
+                <td style="height:12px;padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="font-size:14px; line-height:22px; color:#888888; font-weight:500;padding:0;">
+                  施術
+                </td>
+              </tr>
+              {{#each items}}
+                <tr>
+                  <td style="height:4px; padding:0;"></td>
+                </tr>
+                <tr>
+                  <td style="font-size:16px; line-height:24px; color:#000000; font-weight:700; padding:0;">
+                    {{title}}
+                  </td>
+                </tr>
+              {{/each}}
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="border-top:1px solid #000000; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="padding:0;">
+                  <ul
+                    style="margin:0; padding-left:20px; font-weight:500; font-size:14px; line-height:22px; color:#666666; ">
+                    {{#unless (eq status "cancel")}}
+                      <li>予約の<strong>変更</strong>または<strong>キャンセル</strong>をご希望の場合は、セイェクリニックのホームページから手続きをお願いいたします。</li>
+                    {{/unless}}
+                    <li>予約に関してご不明な点やご相談が必要な場合は、カスタマーセンターまでお問い合わせください。</li>
+                    <li>本メールは発信専用メールであり、個人情報保護法第20条の2に基づき、受信同意に関わらず送信されました。</li>
+                  </ul>
+                </td>
+              </tr>
+              <tr>
+                <td style="height:40px; padding:0;"></td>
+              </tr>
+              <tr>
+                <td style="background:#F7F7F7; padding:24px;">
+                  <table border-collapse="0" border-spacing="0" style="border:none; width:100%;">
+                    <tr>
+                      <td style="padding:0">
+                        <a href="https://seyeclinic.com">
+                          <img
+                            src="https://assets.seyeclinic.com/seye_logo.png"
+                            alt="img" style="width:89px; padding:0" />
+                        </a>
+                      </td>
+                      <td style="width:16px; padding:0;"></td>
+                      <td vertical-align="top"
+                          style="font-weight:500; font-size:12px; line-height:18px; color:#888888; padding: 0;">
+                        <div>株式会社セイクリニック | ソウル特別市瑞草区瑞草大路77キル55 エイプロスクエア10階</div>
+                        <div>事業者登録番号 470-03-03420 | 電話 1600-41111 | メール info@seyeclinic.com</div>
+                        <div>代表：イ・ウンソル | 個人情報管理責任者：イ・ウンソル</div>
+                      </td>
+                    </tr>
+                  </table>
+                </td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+</body>
+</html>

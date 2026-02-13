@@ -1,0 +1,2 @@
+CREATE UNIQUE INDEX "google_service_feed_merchant_id_rank_idx" ON "google_service_feed" USING btree ("merchant_id","rank");--> statement-breakpoint
+CREATE UNIQUE INDEX "merchants_palette_hospital_id_idx" ON "merchants" USING btree ("palette_hospital_id");

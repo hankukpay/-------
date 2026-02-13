@@ -1,0 +1,16 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:best-practices"
+  ],
+  "ignorePaths": [
+    "admin-client/**"
+  ],
+  "minimumReleaseAge": "14 days",
+  "packageRules": [
+    {
+      "groupName": "Dev Dependencies",
+      "matchDepTypes": ["devDependencies"]
+    }
+  ]  
+}

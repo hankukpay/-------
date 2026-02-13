@@ -1,0 +1,1 @@
+ALTER TABLE "auth_codes" ADD COLUMN "confirmed" boolean DEFAULT false NOT NULL;

@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "month": "2026-02",
+  "rows": [
+    { "cardCompany": "신한카드", "terms": "2~3개월 무이자 / 10, 12개월 부분무이자" },
+    { "cardCompany": "삼성카드", "terms": "2~5개월 무이자" },
+    { "cardCompany": "현대카드", "terms": "2~3개월 무이자 / 6, 10, 12개월 부분무이자" },
+    { "cardCompany": "KB국민카드", "terms": "2~3개월 무이자" },
+    { "cardCompany": "롯데카드", "terms": "2~4개월 무이자" },
+    { "cardCompany": "BC카드", "terms": "2~3개월 무이자 (법인 제외)" },
+    { "cardCompany": "NH농협카드", "terms": "2~4개월 무이자" }
+  ]
+}

@@ -1,0 +1,1 @@
+ALTER TABLE "foreign_phone_mapping" DROP COLUMN IF EXISTS "mapping_phone_number";

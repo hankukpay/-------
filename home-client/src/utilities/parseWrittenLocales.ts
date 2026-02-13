@@ -1,0 +1,1 @@
+export const parseWrittenLocales = (locales?: string | null) => locales?.split('/').map(l => l.trim().toLowerCase());
